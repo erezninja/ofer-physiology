@@ -226,6 +226,18 @@ textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
 span.cite { display: inline-flex; align-items: center; min-height: 0; padding: 0 8px; unicode-bidi: isolate; direction: ltr; }
 span.cite:hover { border-color: var(--line); background: var(--surface-2); }
 /* podcast */
+.pod { display: flex; flex-direction: column; gap: 10px; border-color: var(--accent); }
+.pod-head { display: flex; align-items: center; gap: 12px; }
+.pod-head h2 { margin: 0; font-size: 1.15rem; }
+.pod-head p { margin: 2px 0 0; }
+.pod-ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent, #fff); }
+.pod audio { width: 100%; height: 44px; }
+.pod-eps { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.pod-ep { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-align: start; }
+.pod-ep .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pod-ep.on { border-color: var(--accent); background: var(--accent-soft); }
+.pod-ep:hover { border-color: var(--accent); }
+.tile.booklet { min-height: 0; }
 .eps { display: grid; gap: 12px; }
 .ep { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .ep h2 { font-size: 1.05rem; margin: 0; }
@@ -659,6 +671,7 @@ function renderHome() {
       </div>
     </section>
     <div class="continue"><div><b>${esc(c.title)}</b><span class="small">${esc(c.sub)}</span></div><button type="button" class="btn primary" data-act="${c.act}" ${args(c.a)}>${esc(c.btn)}</button></div>
+    ${homeMedia()}
     <h2 class="section-title">${numw('c', D.topics.length)} נושאי המבחן</h2>
     <div class="topics">${D.topics.map((t, i) => { const s = all[i]; return `<article class="topic-card" data-topic="${t.id}">
       <span class="tnum">נושא ${i + 1}${s.lesson ? ' · הפרק נלמד' : ''}</span><h3>${esc(t.name)}</h3>
@@ -672,9 +685,6 @@ function renderHome() {
       <button type="button" class="tile" data-act="go" ${args({ r: 'review' })}><b>${icon('review')}חזרה על טעויות</b><span>${rev ? `${rev} פריטים מחכים לחזרה` : 'אין כרגע טעויות פתוחות'}</span></button>
       <button type="button" class="tile" data-act="go" ${args({ r: 'practice' })}><b>${icon('practice')}כל סוגי התרגול</b><span>שאלות, כרטיסיות, היגדים, מקרים והתאמות</span></button>
     </div>
-    <h2 class="section-title">להאזנה ולהורדה</h2>
-    <div class="quick">${D.episodes.length ? `<button type="button" class="tile" id="homeListen" data-act="go" ${args({ r: 'listen' })}><b>${icon('listen')}פרקי הפודקאסט</b><span>${D.episodes.length} פרקים, ${fmtLen(D.episodes.reduce((a, e) => a + e.seconds, 0))} · הואזנו ${heardCount()} מתוך ${D.episodes.length}</span></button>` : ''}
-      <button type="button" class="tile" id="homeBooklet" data-act="download" ${args({ url: D.meta.guide.file, name: D.meta.guide.name })}><b>${icon('down')}חוברת הקורס</b><span>הורדת החוברת להדפסה: ${numw('c', D.lessons.length)} הפרקים, טבלאות ועקרונות${D.meta.guide.pages ? ` · ${D.meta.guide.pages} עמודים` : ''}</span></button></div>
     <section class="card" aria-labelledby="weakH"><h2 id="weakH">הצלחה לפי נושא</h2>${weakBlock()}</section>
     <p class="small muted">האתר מבוסס על מצגות הקורס. הוא כלי לימוד למבחן, לא ייעוץ רפואי ולא תוכנית אימון אישית, והתוכן לא עבר אישור של מרצה.</p>
   </div>`;
@@ -744,7 +754,21 @@ function renderListen() {
         <span class="row"><button type="button" class="btn small" data-act="go" ${args({ r: 'lesson', topic: e.topic })}>לפרק הלימוד</button><button type="button" class="btn small" data-act="download" ${args({ url: e.src, name: `Ofer_Final_Exam_Podcast_${String(e.n).padStart(2, '0')}.m4a` })}>${icon('down', 16)}הורדה</button></span></div></article>`).join('')}</div>
     <p class="small muted">הפרקים שויכו לנושאים לפי שמם. פרק שמסתיים מסומן כהואזן.</p></div>`;
 }
+// Home: podcast first, with the next unheard episode playable right there, then the course booklet.
+function homeMedia() {
+  const eps = D.episodes, g = D.meta.guide; const heard = heardCount();
+  const next = eps.find(e => !S.listened[e.id]) || eps[0];
+  const pod = eps.length ? `<section class="card pod" id="homeListen" aria-labelledby="podH">
+      <div class="pod-head"><span class="pod-ico">${icon('listen', 22)}</span><div><h2 id="podH">פרקי הפודקאסט</h2><p class="small muted">${eps.length} פרקים, ${fmtLen(eps.reduce((a, e) => a + e.seconds, 0))} · <span class="heardTxt">הואזנו ${heard} מתוך ${eps.length}</span></p></div></div>
+      <p class="small"><b>${heard && heard < eps.length ? 'הפרק הבא' : heard === eps.length ? 'להאזנה חוזרת' : 'מתחילים כאן'}:</b> פרק ${next.n} · ${esc(next.title)}</p>
+      <audio controls preload="none" src="${esc(next.src)}" data-ep="${next.id}" aria-label="נגן: ${esc(next.title)}"></audio>
+      <div class="pod-eps" role="list">${eps.map(e => `<button type="button" role="listitem" class="pod-ep${S.listened[e.id] ? ' on' : ''}" data-ep-btn="${e.id}" data-act="playEp" ${args({ id: e.id })} data-topic="${e.topic}"><span class="n">${e.n}</span><span class="grow">${esc(T[e.topic].short)}</span>${S.listened[e.id] ? icon('check', 16) + '<span class="sr">, הואזן</span>' : ''}</button>`).join('')}</div>
+      <div class="row"><button type="button" class="btn small" data-act="go" ${args({ r: 'listen' })}>כל הפרקים, הורדה וסימון</button></div></section>` : '';
+  return pod + `<button type="button" class="tile booklet" id="homeBooklet" data-act="download" ${args({ url: g.file, name: g.name })}><b>${icon('down')}חוברת הקורס להורדה</b><span>${numw('c', D.lessons.length)} הפרקים, טבלאות השוואה ועקרונות למבחן${g.pages ? ` · ${g.pages} עמודים` : ''} · <bdi>PDF</bdi></span></button>`;
+}
 function syncListened(id) {
+  document.querySelectorAll(`[data-ep-btn="${id}"]`).forEach(b => b.classList.toggle('on', !!S.listened[id]));
+  document.querySelectorAll('.heardTxt').forEach(x => { x.textContent = `הואזנו ${heardCount()} מתוך ${D.episodes.length}`; });
   document.querySelectorAll(`input[data-change="listened"][data-ep="${id}"]`).forEach(x => { x.checked = !!S.listened[id]; });
   const c = $('#heardCount'); if (c) c.textContent = `הואזנו ${heardCount()} מתוך ${D.episodes.length}`;
 }
