@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המבחן האחרון עם עפר</title>
+<meta name="claude:search" content="אתר לימוד פרטי בעברית למבחן האחרון בקורס מדריכי כושר: ארבעה פרקי לימוד, 80 שאלות אמריקאיות, כרטיסיות, נכון או לא נכון, מקרי תרגול, תרגילי התאמה ומבחני דמה של 15 או 30 שאלות. לומדים פרק, מתרגלים, חוזרים על טעויות ועוקבים אחרי ההתקדמות. Hebrew RTL exam-prep study site with lessons, quizzes, flashcards and mock exams.">
+<meta name="description" content="אתר לימוד פרטי למבחן האחרון בקורס מדריכי כושר: ארבעה נושאים, 80 שאלות, מבחני דמה וחזרה על טעויות">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app shell. Sticky top bar, side nav from 960px, bottom tab bar on phones; one reading column up to 760px.
+   Each of the five exam topics owns one hue (--t), used as a stripe/chip wherever an item belongs to that topic. */
+:root {
+  --bg: #f2f5f4;
+  --surface: #ffffff;
+  --surface-2: #e8eeec;
+  --ink: #14262a;
+  --ink-2: #41565a;
+  --ink-3: #56696c;
+  --line: #d3dedb;
+  --accent: #0d6b62;
+  --accent-ink: #0a554e;
+  --accent-soft: #dcefec;
+  --on-accent: #ffffff;
+  --warm: #b4571a;
+  --warm-soft: #fbeadc;
+  --ok: #1a7044;
+  --ok-soft: #e0f3e7;
+  --bad: #b1352c;
+  --bad-soft: #fbe6e3;
+  --flag: #7d5200;
+  --flag-soft: #fbf0d6;
+  --t-training: #24609e;
+  --t-youth: #b25612;
+  --t-older: #6a4aa0;
+  --t-women: #a3356b;
+  --shadow: 0 1px 2px rgb(16 46 42 / .06), 0 4px 14px rgb(16 46 42 / .06);
+  --f-display: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --f-body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --r: 14px;
+  --r-s: 10px;
+  --nav-h: 62px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1514; --surface: #141e1d; --surface-2: #1b2928; --ink: #e1ebe9; --ink-2: #a5b7b4; --ink-3: #8a9d9a; --line: #2a3a38;
+    --accent: #5cc7b8; --accent-ink: #8ddbd0; --accent-soft: #16302d; --on-accent: #06211e;
+    --warm: #f0a064; --warm-soft: #3a2618; --ok: #67d095; --ok-soft: #133524; --bad: #f2877d; --bad-soft: #3d1b18; --flag: #f0c35a; --flag-soft: #3a2e10;
+    --t-training: #7fb4ea; --t-youth: #f0a064; --t-older: #b9a2ea; --t-women: #ea8ab9;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 18px rgb(0 0 0 / .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1514; --surface: #141e1d; --surface-2: #1b2928; --ink: #e1ebe9; --ink-2: #a5b7b4; --ink-3: #8a9d9a; --line: #2a3a38;
+  --accent: #5cc7b8; --accent-ink: #8ddbd0; --accent-soft: #16302d; --on-accent: #06211e;
+  --warm: #f0a064; --warm-soft: #3a2618; --ok: #67d095; --ok-soft: #133524; --bad: #f2877d; --bad-soft: #3d1b18; --flag: #f0c35a; --flag-soft: #3a2e10;
+  --t-training: #7fb4ea; --t-youth: #f0a064; --t-older: #b9a2ea; --t-women: #ea8ab9;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 18px rgb(0 0 0 / .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent-ink); }
+bdi { unicode-bidi: isolate; }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25; }
+ul, ol { padding-inline-start: 1.25em; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; inset-inline-start: 8px; top: -60px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; border-radius: 8px; z-index: 50; }
+.skip:focus { top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic { flex: none; }
+.muted { color: var(--ink-3); }
+.small { font-size: .875rem; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- shell ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 16px; max-width: 1180px; margin-inline: auto; }
+.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: start; min-width: 0; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.brand-txt b { font-family: var(--f-display); font-size: clamp(1rem, 4.3vw, 1.2rem); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-txt small { color: var(--ink-3); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 50%; color: var(--ink-2); padding: 0; }
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn[aria-pressed="true"] { background: var(--warm-soft); color: var(--warm); border-color: var(--warm); }
+.icon-btn[aria-pressed="true"] svg { fill: currentColor; }
+.store-chip { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font-size: .75rem; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; white-space: nowrap; }
+.store-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.store-chip[data-s="account"] .dot { background: var(--ok); }
+.store-chip[data-s="local"] .dot { background: var(--flag); }
+.store-chip[data-s="none"] .dot { background: var(--bad); }
+@media (max-width: 420px) { .brand-txt small { display: none; } .store-chip .lbl { display: none; } .store-chip { padding: 4px 12px; } }
+
+.shell { max-width: 1180px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+main { min-width: 0; padding: 20px 16px calc(var(--nav-h) + 32px); }
+main:focus { outline: none; }
+.view { max-width: 760px; width: 100%; min-width: 0; margin-inline: auto; display: flex; flex-direction: column; gap: 18px; }
+.side { display: none; }
+.bottom { position: fixed; inset: auto 0 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); }
+.bottom button { background: none; border: 0; min-height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .72rem; color: var(--ink-3); padding: 6px 2px; position: relative; }
+.bottom button[aria-current="page"] { color: var(--accent-ink); font-weight: 600; }
+.bottom button[aria-current="page"]::before { content: ""; position: absolute; top: 0; inset-inline: 22%; height: 3px; background: var(--accent); border-radius: 0 0 3px 3px; }
+.badge { background: var(--bad); color: #fff; border-radius: 999px; font-size: .68rem; font-weight: 700; min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; line-height: 1; }
+:root[data-theme="dark"] .badge { color: #2a0b08; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { color: #2a0b08; } }
+.bottom .badge { position: absolute; top: 7px; inset-inline-start: calc(50% + 6px); }
+@media (min-width: 960px) {
+  .shell { grid-template-columns: 232px minmax(0, 1fr); }
+  .side { display: flex; flex-direction: column; gap: 2px; padding: 20px 12px; position: sticky; top: 59px; align-self: start; max-height: calc(100vh - 59px); overflow: auto; }
+  .side button { display: flex; align-items: center; gap: 10px; background: none; border: 0; border-radius: var(--r-s); padding: 9px 12px; text-align: start; color: var(--ink-2); min-height: 42px; }
+  .side button:hover { background: var(--surface-2); }
+  .side button[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .side .badge { margin-inline-start: auto; }
+  .side hr { border: 0; border-top: 1px solid var(--line); margin: 8px 6px; width: auto; }
+  .bottom { display: none; }
+  main { padding: 28px 24px 60px; }
+}
+
+/* ---------- common pieces ---------- */
+.page-head { display: flex; flex-direction: column; gap: 6px; }
+.page-head h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.55rem, 5.6vw, 2.05rem); }
+.page-head p { color: var(--ink-2); max-width: 62ch; }
+.eyebrow { font-size: .8rem; font-weight: 600; color: var(--ink-3); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.back { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 4px; font-weight: 500; min-height: 36px; }
+.section-title { font-size: 1.1rem; font-weight: 700; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card.flat { box-shadow: none; }
+.card h2, .card h3 { font-size: 1.05rem; font-weight: 700; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; text-align: center; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+:root[data-theme="dark"] .btn.primary:hover { background: var(--accent); filter: brightness(1.1); }
+.btn.danger { color: var(--bad); border-color: var(--bad); }
+.btn.small { min-height: 36px; padding: 4px 12px; font-size: .875rem; }
+.btn.block { width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 600; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.flag { background: var(--flag-soft); color: var(--flag); }
+.tchip { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.tchip::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--t, var(--accent)); flex: none; }
+[data-topic="training"] { --t: var(--t-training); }
+[data-topic="youth"] { --t: var(--t-youth); }
+[data-topic="older"] { --t: var(--t-older); }
+[data-topic="women"] { --t: var(--t-women); }
+
+.bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--t, var(--accent)); border-radius: 999px; min-width: 0; }
+.note { border-inline-start: 4px solid var(--flag); background: var(--flag-soft); color: var(--ink); border-radius: 6px var(--r-s) var(--r-s) 6px; padding: 10px 14px; font-size: .92rem; }
+.note b { color: var(--flag); }
+.empty { text-align: center; color: var(--ink-2); padding: 22px 14px; border: 1px dashed var(--line); border-radius: var(--r); }
+.loading { color: var(--ink-2); padding: 40px 0; text-align: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; min-height: 40px; color: var(--ink-2); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.seg button[data-topic]::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--t); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .field > .lbl, fieldset > legend { font-weight: 600; font-size: .9rem; color: var(--ink-2); padding: 0; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+input[type="text"], input[type="search"], input[type="number"], textarea, select { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-s); padding: 10px 12px; min-height: 44px; width: 100%; }
+textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+
+/* ---------- home ---------- */
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.hero h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.6rem, 6.4vw, 2.2rem); }
+.hero .pct { font-family: var(--f-display); font-weight: 900; font-size: 1.5rem; }
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .stat-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.stat { background: var(--surface-2); border-radius: var(--r-s); padding: 8px 6px; text-align: center; display: flex; flex-direction: column; }
+.stat b { font-variant-numeric: tabular-nums; font-size: 1rem; }
+.stat span { font-size: .74rem; color: var(--ink-2); }
+.continue { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r); padding: 14px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.continue b { display: block; }
+.topics { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 620px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.topic-card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--t); border-radius: var(--r); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); min-width: 0; }
+.topic-card h3 { font-size: 1.08rem; font-weight: 700; }
+.topic-card .tnum { font-size: .78rem; font-weight: 700; color: var(--t); letter-spacing: .02em; }
+.mini { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; color: var(--ink-2); }
+.mini b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.quick { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; text-align: start; display: flex; flex-direction: column; gap: 4px; min-height: 84px; box-shadow: var(--shadow); color: var(--ink); }
+.tile:hover { border-color: var(--accent); }
+.tile b { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.tile span { color: var(--ink-2); font-size: .86rem; }
+.tile .ic { color: var(--accent); }
+.weak { display: flex; flex-direction: column; gap: 10px; }
+.weak-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.weak-row .bar { grid-column: 1 / -1; }
+.weak-row .val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .92rem; }
+
+/* ---------- lessons ---------- */
+.lesson-head { border-top: 5px solid var(--t); }
+.toc { display: flex; flex-direction: column; gap: 2px; padding: 0; list-style: none; counter-reset: none; }
+.toc button { background: none; border: 0; text-align: start; padding: 7px 8px; border-radius: 8px; width: 100%; color: var(--accent-ink); display: flex; gap: 8px; min-height: 38px; align-items: baseline; }
+.toc button:hover { background: var(--surface-2); }
+.toc .n { color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 1.4em; }
+.prose { display: flex; flex-direction: column; gap: 26px; }
+.prose section { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 76px; }
+.prose h2 { font-size: 1.22rem; font-weight: 700; display: flex; gap: 10px; align-items: baseline; }
+.prose h2 .n { color: var(--t); font-family: var(--f-display); font-weight: 900; font-size: 1.35rem; }
+.prose p { max-width: 66ch; font-size: 1.04rem; line-height: 1.75; }
+.prose strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .82rem !important; color: var(--ink-3); line-height: 1.4 !important; }
+.refs > span { font-weight: 600; }
+.cite { border: 1px solid var(--line); background: var(--surface-2); color: var(--accent-ink); border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 600; min-height: 28px; font-variant-numeric: tabular-nums; }
+.cite:hover { border-color: var(--accent); background: var(--accent-soft); }
+span.cite { display: inline-flex; align-items: center; min-height: 0; padding: 0 8px; unicode-bidi: isolate; direction: ltr; }
+span.cite:hover { border-color: var(--line); background: var(--surface-2); }
+/* podcast */
+.eps { display: grid; gap: 12px; }
+.ep { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.ep h2 { font-size: 1.05rem; margin: 0; }
+.ep audio { width: 100%; height: 44px; }
+.ep .row.between { flex-wrap: wrap; gap: 8px; }
+.fig { border: 1px solid var(--line); border-radius: var(--r-s); overflow: hidden; background: var(--surface); max-width: 620px; }
+.fig button { display: block; padding: 0; border: 0; background: #fff; width: 100%; }
+.fig img { width: 100%; }
+.fig figcaption { padding: 8px 12px; font-size: .84rem; color: var(--ink-2); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); }
+.img-fallback { padding: 18px 14px; color: var(--ink-2); font-size: .9rem; background: var(--surface-2); text-align: center; }
+.box { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--t, var(--accent)); border-radius: 6px var(--r) var(--r) 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box h2 { font-size: 1.05rem; }
+.box ul { display: flex; flex-direction: column; gap: 6px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { padding: 9px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.done-toggle { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; min-height: 56px; width: 100%; text-align: start; font-weight: 600; }
+.done-toggle .box-ic { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--ink-3); display: grid; place-items: center; flex: none; color: transparent; }
+.done-toggle[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.done-toggle[aria-pressed="true"] .box-ic { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--t, var(--line)); border-radius: 6px var(--r-s) var(--r-s) 6px; padding: 12px 14px; text-align: start; width: 100%; min-height: 56px; color: var(--ink); }
+button.item:hover { border-color: var(--accent); border-inline-start-color: var(--t, var(--accent)); }
+.item .ttl { font-weight: 600; display: block; }
+.item .sub { font-size: .84rem; color: var(--ink-2); display: block; }
+
+/* ---------- question cards ---------- */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--t, var(--accent)); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); min-width: 0; }
+.qmeta { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: .84rem; color: var(--ink-2); }
+.stem { font-size: 1.14rem; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: start; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-s); padding: 10px 12px; min-height: 52px; color: var(--ink); width: 100%; }
+.opt:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+.opt .okey { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: var(--ink-2); }
+.opt .omark { width: 22px; display: grid; place-items: center; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt[aria-pressed="true"] .okey { background: var(--accent); color: var(--on-accent); }
+.opt[disabled] { cursor: default; color: var(--ink); opacity: 1; }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.right .okey { background: var(--ok); color: var(--surface); }
+.opt.right .omark { color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .okey { background: var(--bad); color: var(--surface); }
+.opt.wrong .omark { color: var(--bad); }
+.feedback { border-radius: var(--r-s); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); background: var(--surface-2); }
+.feedback.ok { border-color: var(--ok); background: var(--ok-soft); }
+.feedback.bad { border-color: var(--bad); background: var(--bad-soft); }
+.feedback .verdict { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.feedback.ok .verdict { color: var(--ok); }
+.feedback.bad .verdict { color: var(--bad); }
+.feedback .gnote { font-size: .9rem; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 8px; }
+.srcbtn { align-self: flex-start; background: none; border: 0; color: var(--ink-3); font-size: .8rem; padding: 4px 0; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.srcbtn:hover { color: var(--accent-ink); }
+.progress-line { display: flex; align-items: center; gap: 10px; font-size: .86rem; color: var(--ink-2); }
+.progress-line .bar { flex: 1; }
+.tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tf-btns .btn { min-height: 56px; font-size: 1.05rem; }
+.tf-btns .btn.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); opacity: 1; }
+.tf-btns .btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); opacity: 1; }
+.score { font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.review-item { border: 1px solid var(--line); border-inline-start: 5px solid var(--t, var(--line)); border-radius: 6px var(--r-s) var(--r-s) 6px; background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.review-item .stem { font-size: 1rem; }
+.review-item .opt { min-height: 42px; padding: 6px 10px; }
+
+/* ---------- flashcards ---------- */
+.flash { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--t, var(--accent)); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px 18px; min-height: 230px; display: flex; flex-direction: column; gap: 14px; justify-content: center; text-align: start; width: 100%; color: var(--ink); }
+.flash .side-lbl { font-size: .78rem; font-weight: 700; color: var(--ink-3); letter-spacing: .03em; }
+.flash .front { font-size: 1.2rem; font-weight: 600; line-height: 1.5; }
+.flash .back { border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.flash .back b { font-size: 1.08rem; }
+.flash .hint { color: var(--ink-3); font-size: .86rem; }
+.rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rate .btn { min-height: 52px; }
+.rate .know { border-color: var(--ok); color: var(--ok); }
+.rate .again { border-color: var(--flag); color: var(--flag); }
+
+/* ---------- matching ---------- */
+.match { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
+.match h3 { font-size: .82rem; color: var(--ink-3); font-weight: 700; }
+.mcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mitem { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; text-align: start; border: 1.5px solid var(--line); background: var(--surface); border-radius: var(--r-s); padding: 8px 10px; min-height: 58px; width: 100%; color: var(--ink); overflow-wrap: anywhere; line-height: 1.35; }
+.mitem .tag { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed var(--ink-3); display: grid; place-items: center; font-weight: 700; font-size: .85rem; color: var(--ink-3); }
+.mitem[data-pair] .tag { border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.mitem[data-pair] { border-color: var(--accent); background: var(--accent-soft); }
+.mitem[aria-pressed="true"] { border-color: var(--warm); background: var(--warm-soft); box-shadow: 0 0 0 2px var(--warm); }
+.mitem.right { border-color: var(--ok); background: var(--ok-soft); }
+.mitem.right .tag { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.mitem.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.mitem.wrong .tag { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.mitem[disabled] { opacity: 1; cursor: default; }
+.answers { display: flex; flex-direction: column; gap: 6px; padding: 0; list-style: none; }
+.answers li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+
+/* ---------- cases ---------- */
+.scenario { font-size: 1.06rem; line-height: 1.7; }
+.compare { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .compare { grid-template-columns: 1fr 1fr; } }
+.pane { background: var(--surface-2); border-radius: var(--r-s); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.pane h3 { font-size: .86rem; color: var(--ink-2); }
+.pane p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- exam ---------- */
+.exam-bar { position: sticky; top: 59px; z-index: 5; background: var(--bg); padding: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.timer.over { color: var(--flag); }
+.qnav { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.qnav button { min-height: 42px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 8px; font-weight: 600; font-variant-numeric: tabular-nums; position: relative; color: var(--ink-2); }
+.qnav button.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.qnav button.flagged::after { content: ""; position: absolute; top: 3px; inset-inline-end: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+.qnav button[aria-current="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); }
+.stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; max-width: 240px; }
+.stepper input { text-align: center; font-weight: 700; }
+.stepper button { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-s); font-size: 1.2rem; font-weight: 700; min-height: 44px; }
+
+/* ---------- sources ---------- */
+.slide { border: 1px solid var(--line); border-radius: var(--r-s); overflow: hidden; background: #fff; }
+.slide img { width: 100%; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.pager input { width: 76px; text-align: center; font-weight: 700; }
+.srctext { background: var(--surface-2); border-radius: var(--r-s); padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
+details > summary { cursor: pointer; font-weight: 600; padding: 6px 0; min-height: 36px; }
+
+/* ---------- sheet / toast ---------- */
+.sheet-back { position: fixed; inset: 0; background: rgb(8 20 18 / .55); z-index: 40; }
+.sheet { position: fixed; z-index: 41; inset: auto 0 0 0; max-height: 92vh; overflow: auto; background: var(--surface); border-radius: 18px 18px 0 0; padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -8px 30px rgb(0 0 0 / .25); }
+.sheet:focus { outline: none; }
+.sheet h2 { font-size: 1.1rem; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+@media (min-width: 700px) { .sheet { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(760px, 92vw); border-radius: 18px; } .sheet.narrow { width: min(460px, 92vw); } }
+.toast { position: fixed; z-index: 60; bottom: calc(var(--nav-h) + 16px); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: .92rem; max-width: 90vw; text-align: center; box-shadow: var(--shadow); }
+@media (min-width: 960px) { .toast { bottom: 24px; } }
+
+.btn, .opt, .mitem, .tile, .seg button, .item, .icon-btn { transition: background-color .12s, border-color .12s; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media print { .top, .side, .bottom, .skip { display: none !important; } main { padding: 0; } }
+
+</style>
+</head>
+<body>
+<div id="app" dir="rtl" lang="he">
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header class="top">
+    <div class="top-in">
+      <button type="button" class="brand" data-act="go" data-args='{"r":"home"}' aria-label="מסך הבית">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><path d="M9 23V9m0 1.5h12.5l-3 4 3 4H9" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-txt"><b>המבחן האחרון עם עפר</b><small>קורס מדריכי כושר · ארבעה נושאים</small></span>
+      </button>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" data-act="go" data-args='{"r":"search"}' aria-label="חיפוש באתר" id="topSearch"></button>
+        <button type="button" class="store-chip" id="storeChip" data-act="go" data-args='{"r":"progress"}' aria-live="polite"></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="side" aria-label="ניווט ראשי" id="sideNav"></nav>
+    <main id="main" tabindex="-1"><div class="view"><p class="loading" role="status">טוען את חומרי הלימוד…</p></div></main>
+  </div>
+  <nav class="bottom" aria-label="ניווט מהיר" id="bottomNav"></nav>
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+</div>
+<script>
+'use strict';
+// המבחן האחרון עם עפר — single-page study app. Data comes from data.json (one array, a record per line).
+// Rendering: template strings into #main; all clicks go through data-act -> ACT[name](args, element).
+
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const args = o => `data-args='${esc(JSON.stringify(o))}'`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pad3 = n => String(n).padStart(3, '0');
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const nowISO = () => new Date().toISOString();
+const HE = ['א', 'ב', 'ג', 'ד'];
+const fmtDate = iso => { try { return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: '2-digit' }); } catch { return ''; } };
+const fmtTime = sec => { sec = Math.max(0, Math.floor(sec)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+const ICON = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/>',
+  practice: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  exam: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+  review: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',
+  mark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  next: '<path d="M15 5l-7 7 7 7"/>',
+  prev: '<path d="M9 5l7 7-7 7"/>',
+  cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 7V5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3"/>',
+  tf: '<path d="M3 7l3 3 5-6"/><path d="M14 15l6 6M20 15l-6 6"/>',
+  cases: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  match: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 7H11a3 3 0 0 1 3 3v4a3 3 0 0 0 1.5 2.6"/>',
+  mcq: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+  down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  up: '<path d="M12 20V9M7 13l5-5 5 5M5 4h14"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  slides: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+  save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+  listen: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+};
+const icon = (n, size = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+// ---------- data ----------
+const D = { meta: null, topics: [], lessons: [], tables: [], mcq: [], cards: [], tf: [], cases: [], match: [], figures: [], episodes: [], sources: {} };
+const Q = {};      // id -> practice item
+const T = {};      // topic id -> topic
+const DECK = {};   // source code -> topic
+const KIND = { mcq: 'mcq', card: 'cards', tf: 'tf', case: 'cases', match: 'match', lesson: 'lessons', table: 'tables', figure: 'figures', episode: 'episodes' };
+function ingest(records) {
+  for (const r of records) {
+    if (r.kind === 'meta') { D.meta = r; D.topics = r.topics; }
+    else if (r.kind === 'source') (D.sources[r.c] = D.sources[r.c] || []).push(r);
+    else if (KIND[r.kind]) { D[KIND[r.kind]].push(r); if (r.id && r.kind !== 'figure' && r.kind !== 'episode') Q[r.id] = r; }
+  }
+  for (const t of D.topics) { T[t.id] = t; DECK[t.code] = t; }
+}
+// Topic and item counts come from the data (the syllabus can change); Hebrew number words for the topic count.
+const NUMW = { m: { 3: 'שלושה', 4: 'ארבעה', 5: 'חמישה' }, f: { 3: 'שלוש', 4: 'ארבע', 5: 'חמש' }, c: { 3: 'שלושת', 4: 'ארבעת', 5: 'חמשת' } };
+const numw = (g, n) => (NUMW[g] && NUMW[g][n]) || String(n);
+const perTopic = n => { const k = D.topics.length, b = Math.floor(n / k); return n % k ? `${b}–${b + 1} מכל נושא` : `${b} מכל נושא`; };
+// The public copy (meta.noSlides) ships without the course slides and deck PDFs: no slide viewer, references stay as plain text.
+const NO_SLIDES = () => !!(D.meta && D.meta.noSlides);
+const byTopic = (list, topic) => topic && topic !== 'all' ? list.filter(x => x.topic === topic) : list;
+
+// ---------- state ----------
+const LS_KEY = 'ofer-final-exam-v1';
+const APP = 'ofer-final-exam';
+const blankState = () => ({ schemaVersion: 1, app: APP, updatedAt: null, mcq: {}, tf: {}, cards: {}, marked: [], lessonsDone: [], cases: {}, match: {}, listened: {}, exams: [], activeExam: null, last: { route: 'home', topic: null } });
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+function normalize(s) {
+  const b = blankState();
+  if (!isObj(s) || s.schemaVersion !== 1 || (s.app && s.app !== APP)) return null;
+  for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
+  for (const k of ['mcq', 'tf', 'cards', 'cases', 'match']) if (!isObj(s[k])) return null;
+  if (!isObj(s.listened)) s.listened = {};
+  for (const k of ['marked', 'lessonsDone', 'exams']) if (!Array.isArray(s[k])) return null;
+  if (!isObj(s.last)) s.last = b.last;
+  if (s.activeExam && !(isObj(s.activeExam) && Array.isArray(s.activeExam.items))) s.activeExam = null;
+  s.app = APP; return s;
+}
+const store = { local: false, remote: 'pending', ref: null, writing: false, dirty: false, timer: null };
+function loadLocal() { try { const raw = localStorage.getItem(LS_KEY); store.local = true; return raw ? normalize(JSON.parse(raw)) : null; } catch { store.local = false; return null; } }
+function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); store.local = true; } catch { store.local = false; } }
+let S = loadLocal() || blankState();
+function commit() { S.updatedAt = nowISO(); if (S.exams.length > 20) S.exams = S.exams.slice(-20); saveLocal(); scheduleRemote(); renderStatus(); }
+function scheduleRemote() { if (!store.ref) return; clearTimeout(store.timer); store.timer = setTimeout(flushRemote, 1500); }
+async function flushRemote() {
+  if (!store.ref) return;
+  if (store.writing) { store.dirty = true; return; }
+  store.writing = true;
+  try { await store.ref.set(JSON.parse(JSON.stringify(S))); store.remote = 'on'; }
+  catch (e) { const code = e && e.code; if (code === 'unavailable') store.dirty = true; else { store.ref = null; store.remote = 'off'; } }
+  store.writing = false; renderStatus();
+  if (store.dirty && store.ref) { store.dirty = false; setTimeout(flushRemote, 1200 + Math.random() * 800); }
+}
+async function initRemote() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { store.remote = 'off'; renderStatus(); return; }
+  try {
+    const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!db || !user) { store.remote = 'off'; renderStatus(); return; }
+    const uid = await user.id(); if (!uid) { store.remote = 'off'; renderStatus(); return; }
+    const ref = db.doc(`data/users/${uid}/progress`); const snap = await ref.get();
+    store.ref = ref; store.remote = 'on';
+    const remote = snap.exists ? normalize(JSON.parse(JSON.stringify(snap.data()))) : null;
+    if (remote && (!S.updatedAt || (remote.updatedAt && remote.updatedAt > S.updatedAt))) { S = remote; fitState(); saveLocal(); if (D.meta) render(); }
+    else if (S.updatedAt && !(snap.metadata && snap.metadata.fromCache && !snap.exists)) flushRemote();
+  } catch { store.ref = null; store.remote = 'off'; }
+  renderStatus();
+}
+// Fits saved progress to the current content. Ids are stable, so progress in the remaining topics is kept as is.
+// Items of a topic taken out of the syllabus (or foreign keys from a bad import) are dropped; an open exam keeps
+// its remaining questions, picks and option order, and only loses the removed ones. Returns true when S changed.
+function fitState() {
+  if (!D.meta) return false; const before = JSON.stringify(S);
+  for (const k of ['mcq', 'tf', 'cards', 'cases', 'match']) for (const id of Object.keys(S[k])) if (!Q[id]) delete S[k][id];
+  for (const id of Object.keys(S.listened)) if (!D.episodes.some(e => e.id === id)) delete S.listened[id];
+  S.marked = S.marked.filter(id => Q[id]); S.lessonsDone = S.lessonsDone.filter(id => T[id]);
+  if (S.last && S.last.topic && !T[S.last.topic]) S.last = { route: 'home', topic: null };
+  const a = S.activeExam;
+  if (a) {
+    const items = a.items.filter(it => Q[it.q]);
+    if (!items.length) S.activeExam = null;
+    else if (items.length !== a.items.length) {
+      const next = a.items.slice(a.i).find(it => Q[it.q]); // the current question, or the next one that remains
+      a.items = items; a.n = items.length; a.i = next ? items.indexOf(next) : items.length - 1;
+      if (a.timer) a.timer = a.n * SEC_PER_Q; if (Array.isArray(a.topics)) a.topics = a.topics.filter(t => T[t]);
+    }
+  }
+  return JSON.stringify(S) !== before;
+}
+const storageMode = () => store.remote === 'on' ? 'account' : store.local ? 'local' : 'none';
+function renderStatus() {
+  const chip = $('#storeChip'); if (!chip) return; const m = storageMode(); chip.dataset.s = m;
+  const label = store.remote === 'pending' && store.local ? 'בודק שמירה…' : m === 'account' ? 'נשמר בחשבון' : m === 'local' ? 'נשמר בדפדפן' : 'לא נשמר';
+  chip.innerHTML = `<span class="dot" aria-hidden="true"></span><span class="lbl">${label}</span>`;
+  chip.setAttribute('aria-label', `מצב שמירה: ${label}. מעבר להתקדמות ולגיבוי`);
+}
+
+// ---------- derived stats ----------
+const rec = (bucket, id, ok) => { const r = S[bucket][id] || { n: 0, ok: 0, last: 0 }; r.n++; if (ok) r.ok++; r.last = ok ? 1 : 0; r.t = nowISO(); S[bucket][id] = r; };
+const mistakes = (bucket, list, topic) => byTopic(list, topic).filter(q => S[bucket][q.id] && S[bucket][q.id].last === 0).map(q => q.id);
+const mcqMistakes = topic => mistakes('mcq', D.mcq, topic);
+const tfMistakes = topic => mistakes('tf', D.tf, topic);
+const cardsAgain = topic => byTopic(D.cards, topic).filter(c => S.cards[c.id] === 'again').map(c => c.id);
+const markedIds = () => S.marked.filter(id => Q[id]);
+const reviewCount = () => mcqMistakes().length + tfMistakes().length + cardsAgain().length;
+function topicStats(id) {
+  const mq = byTopic(D.mcq, id), tq = byTopic(D.tf, id), cs = byTopic(D.cards, id), ca = byTopic(D.cases, id), ma = byTopic(D.match, id);
+  const seen = (b, l) => l.filter(x => S[b][x.id]).length, okLast = (b, l) => l.filter(x => S[b][x.id] && S[b][x.id].last === 1).length;
+  const st = { lesson: S.lessonsDone.includes(id) ? 1 : 0, mcqN: mq.length, mcqSeen: seen('mcq', mq), mcqOk: okLast('mcq', mq), tfN: tq.length, tfSeen: seen('tf', tq), tfOk: okLast('tf', tq),
+    cardsN: cs.length, cardsKnown: cs.filter(c => S.cards[c.id] === 'known').length, casesN: ca.length, casesDone: ca.filter(c => S.cases[c.id] && S.cases[c.id].revealed).length,
+    matchN: ma.length, matchDone: ma.filter(m => S.match[m.id] && S.match[m.id].best === 4).length };
+  st.attempted = st.mcqSeen + st.tfSeen; st.correct = st.mcqOk + st.tfOk; st.acc = st.attempted ? st.correct / st.attempted : null;
+  st.done = st.lesson + st.mcqOk + st.tfOk + st.cardsKnown + st.casesDone + st.matchDone; st.total = 1 + st.mcqN + st.tfN + st.cardsN + st.casesN + st.matchN;
+  return st;
+}
+const MIN_N = 5; // accuracy is shown only from 5 answered questions per topic
+function weakTopics() { return D.topics.map(t => ({ t, s: topicStats(t.id) })).filter(x => x.s.attempted >= MIN_N).sort((a, b) => a.s.acc - b.s.acc); }
+
+// ---------- routing ----------
+const ROUTES = ['home', 'learn', 'lesson', 'guide', 'listen', 'sources', 'practice', 'mcq', 'cards', 'tf', 'cases', 'match', 'exam', 'review', 'search', 'progress'];
+const NAV = [['home', 'בית', 'home'], ['learn', 'לימוד', 'book'], ['practice', 'תרגול', 'practice'], ['exam', 'מבחנים', 'exam'], ['review', 'חזרה', 'review']];
+const NAV_MORE = [['listen', 'פודקאסט', 'listen'], ['search', 'חיפוש', 'search'], ['sources', 'מקורות הקורס', 'slides'], ['guide', 'חוברת וטבלאות', 'file'], ['progress', 'התקדמות וגיבוי', 'chart']];
+const NAV_OF = { lesson: 'learn', guide: 'learn', sources: 'learn', mcq: 'practice', cards: 'practice', tf: 'practice', cases: 'practice', match: 'practice' };
+const view = { route: 'home', topic: null, mcqSetup: { topic: 'all', filter: 'all', size: 20 }, tfSetup: { topic: 'all', filter: 'all' }, cardSetup: { topic: 'all', filter: 'all' }, listTopic: 'all', examSetup: { n: 20, topics: null, timer: false }, src: { c: 'T', p: 1 }, q: '' };
+function parseHash() {
+  const h = (location.hash || '').replace(/^#/, '');
+  if (h.startsWith('lesson-') && T[h.slice(7)]) return { route: 'lesson', topic: h.slice(7) };
+  return { route: ROUTES.includes(h) && h !== 'lesson' && !(h === 'sources' && NO_SLIDES()) ? h : 'home', topic: null };
+}
+// go() routes synchronously (actions render right after it); the hash only mirrors the route for bookmarks and Back.
+function go(route, opts = {}) {
+  if (route === 'lesson' && !T[opts.topic]) route = 'learn';
+  if (route === 'sources' && NO_SLIDES()) route = 'learn';
+  const hash = route === 'lesson' ? 'lesson-' + opts.topic : route;
+  view.pending = opts; view.curHash = hash;
+  try { if (location.hash !== '#' + hash) location.hash = hash; } catch { /* a frame may refuse the hash: the route still changes */ }
+  onRoute({ route, topic: route === 'lesson' ? opts.topic : null });
+}
+function onHash() { const h = (location.hash || '').replace(/^#/, ''); if (h === view.curHash) return; view.curHash = h; view.pending = null; onRoute(); }
+function onRoute(explicit) {
+  const r = explicit || parseHash(); const o = view.pending || {}; view.pending = null;
+  view.route = r.route; view.topic = r.topic;
+  if (!o.keep) { // a plain navigation (nav, back button, link) ends any open practice session; saved progress stays
+    view.mcq = view.tfs = view.cs = view.caseId = view.ms = null; view.examOpen = false; view.examResult = null;
+  }
+  if (['lesson', 'mcq', 'cards', 'tf', 'cases', 'match'].includes(r.route)) { S.last = { route: r.route, topic: r.topic || o.topic || null }; saveLocal(); }
+  render(); closeSheet(true);
+  if (o.jump) requestAnimationFrame(() => { const el = document.getElementById(o.jump); if (el) { el.scrollIntoView({ block: 'start' }); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } });
+  else { window.scrollTo(0, 0); if (!o.noFocus) $('#main').focus({ preventScroll: true }); }
+}
+
+// ---------- shell ----------
+function renderNav() {
+  const cur = NAV_OF[view.route] || view.route; const n = reviewCount();
+  const btn = ([r, label, ic], badge) => `<button type="button" data-act="go" ${args({ r })} ${cur === r ? 'aria-current="page"' : ''}>${icon(ic, 22)}<span>${label}</span>${badge && n ? `<span class="badge" aria-label="${n} פריטים לחזרה">${n}</span>` : ''}</button>`;
+  $('#bottomNav').innerHTML = NAV.map(x => btn(x, x[0] === 'review')).join('');
+  $('#sideNav').innerHTML = NAV.map(x => btn(x, x[0] === 'review')).join('') + '<hr>' + NAV_MORE.filter(x => !(x[0] === 'sources' && NO_SLIDES())).map(x => btn(x)).join('');
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3200); }
+const say = msg => { const l = $('#live'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 30); };
+let sheetReturn = null, sheetResolve = null;
+function openSheet(html, { narrow = false } = {}) {
+  const sh = $('#sheet'); if (sh.hidden) sheetReturn = document.activeElement;
+  sh.className = 'sheet' + (narrow ? ' narrow' : ''); sh.innerHTML = html; sh.hidden = false; $('#sheetBack').hidden = false;
+  const first = sh.querySelector('[data-autofocus]') || sh; first.focus({ preventScroll: true });
+}
+function closeSheet(silent) {
+  const sh = $('#sheet'); if (sh.hidden) return; sh.hidden = true; $('#sheetBack').hidden = true; sh.innerHTML = '';
+  if (sheetResolve) { const r = sheetResolve; sheetResolve = null; r(false); }
+  if (!silent && sheetReturn && document.contains(sheetReturn)) sheetReturn.focus({ preventScroll: true }); sheetReturn = null;
+}
+function confirmDialog({ title, body, ok = 'אישור', cancel = 'ביטול', danger = false }) {
+  return new Promise(res => {
+    openSheet(`<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2></div><p>${esc(body)}</p>
+      <div class="row"><button type="button" class="btn ${danger ? 'danger' : 'primary'}" data-act="dialogOk">${esc(ok)}</button><button type="button" class="btn" data-act="closeSheet" data-autofocus>${esc(cancel)}</button></div>`, { narrow: true });
+    sheetResolve = res;
+  });
+}
+const topicSeg = (act, cur, all = true) => `<div class="seg" role="group" aria-label="בחירת נושא">${all ? `<button type="button" data-act="${act}" ${args({ t: 'all' })} aria-pressed="${cur === 'all'}">כל הנושאים</button>` : ''}${D.topics.map(t => `<button type="button" data-topic="${t.id}" data-act="${act}" ${args({ t: t.id })} aria-pressed="${cur === t.id}">${esc(t.short)}</button>`).join('')}</div>`;
+const seg = (act, key, cur, opts, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-act="${act}" ${args({ [key]: v })} aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
+const tchip = id => `<span class="tchip" data-topic="${id}">${esc(T[id].short)}</span>`;
+const srcBtn = ref => ref && !NO_SLIDES() ? `<button type="button" class="srcbtn" data-act="src" ${args(ref)} aria-label="הצגת המקור: ${esc(DECK[ref.c].short)}, ${DECK[ref.c].unit} ${ref.p}">${icon('slides', 15)}מקור במצגת</button>` : '';
+const backBtn = (r, label) => `<button type="button" class="back" data-act="go" ${args({ r })}>${icon('prev', 16)}${label}</button>`;
+const markBtn = id => `<button type="button" class="icon-btn" data-act="mark" ${args({ id })} aria-pressed="${S.marked.includes(id)}" aria-label="${S.marked.includes(id) ? 'הסרת הסימון מהשאלה' : 'סימון השאלה לחזרה'}">${icon('mark', 18)}</button>`;
+const bar = (a, b, label) => `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${a}" aria-label="${label}"><i style="width:${pct(a, b)}%"></i></div>`;
+
+function weakBlock() {
+  const rows = D.topics.map(t => ({ t, s: topicStats(t.id) })); const ranked = weakTopics();
+  const weakest = ranked.length && ranked[0].s.acc < .8 ? ranked[0].t.id : null;
+  return `<div class="weak">${rows.map(({ t, s }) => `<div class="weak-row" data-topic="${t.id}">
+    <span class="tchip">${esc(t.short)}${weakest === t.id ? ' <span class="chip flag">כדאי לחזק</span>' : ''}</span>
+    <span class="val">${s.attempted >= MIN_N ? `${pct(s.correct, s.attempted)}% <span class="muted small">(${s.correct} מתוך ${s.attempted})</span>` : `<span class="muted small">${s.attempted} מתוך ${MIN_N} תשובות לפחות</span>`}</span>
+    ${s.attempted >= MIN_N ? bar(s.correct, s.attempted, `אחוז הצלחה ב${t.short}`) : '<div class="bar"></div>'}</div>`).join('')}
+    <p class="small muted">האחוז מחושב לפי התשובה האחרונה לכל שאלה אמריקאית ולכל היגד נכון או לא נכון, ומוצג רק אחרי ${MIN_N} תשובות בנושא.</p></div>`;
+}
+
+// ---------- HOME ----------
+const ROUTE_LABEL = { lesson: 'פרק הלימוד', mcq: 'שאלות אמריקאיות', cards: 'כרטיסיות', tf: 'נכון או לא נכון', cases: 'מקרי תרגול', match: 'תרגילי התאמה' };
+function continueCard() {
+  if (S.activeExam) { const a = S.activeExam; return { title: 'יש מבחן פתוח', sub: `${a.items.filter(i => i.pick !== null).length} מתוך ${a.items.length} שאלות נענו`, act: 'examResume', a: {}, btn: 'המשך המבחן' }; }
+  const next = D.topics.find(t => !S.lessonsDone.includes(t.id));
+  if (S.last && ROUTE_LABEL[S.last.route] && S.updatedAt) { const t = S.last.topic && T[S.last.topic]; return { title: 'להמשיך מהמקום שעצרת', sub: ROUTE_LABEL[S.last.route] + (t ? ' · ' + t.short : ''), act: 'go', a: { r: S.last.route, topic: S.last.topic }, btn: 'המשך' }; }
+  if (next) return { title: S.updatedAt ? 'הפרק הבא' : 'מתחילים מכאן', sub: `פרק ${D.lessons.find(l => l.topic === next.id).n}: ${next.name}`, act: 'go', a: { r: 'lesson', topic: next.id }, btn: 'לפרק' };
+  const w = weakTopics()[0]; return w ? { title: 'כדאי לחזק', sub: w.t.name, act: 'mcqTopic', a: { t: w.t.id }, btn: 'תרגול הנושא' } : { title: 'כל הפרקים נלמדו', sub: 'זה הזמן למבחן מלא', act: 'go', a: { r: 'exam' }, btn: 'למבחנים' };
+}
+function renderHome() {
+  const all = D.topics.map(t => topicStats(t.id)); const sum = k => all.reduce((a, s) => a + s[k], 0);
+  const done = sum('done'), total = sum('total'); const c = continueCard(); const rev = reviewCount();
+  return `<div class="view">
+    <section class="hero" aria-labelledby="h1">
+      <div class="page-head"><p class="eyebrow">קורס מדריכי כושר · המבחן המסכם</p><h1 id="h1">המבחן האחרון עם עפר</h1><p>${numw('m', D.topics.length)} נושאים, ${D.meta.counts.mcq} שאלות אמריקאיות, מבחני דמה וחזרה ממוקדת על טעויות.</p></div>
+      <div><div class="row between"><span class="small muted">התקדמות כוללת</span><span class="pct num">${pct(done, total)}%</span></div>${bar(done, total, 'התקדמות כוללת')}</div>
+      <div class="stat-row">
+        <div class="stat"><b>${sum('lesson')}/${D.meta.counts.lessons}</b><span>פרקים</span></div><div class="stat"><b>${sum('mcqOk')}/${D.meta.counts.mcq}</b><span>שאלות</span></div><div class="stat"><b>${sum('tfOk')}/${D.meta.counts.tf}</b><span>נכון/לא נכון</span></div>
+        <div class="stat"><b>${sum('cardsKnown')}/${D.meta.counts.cards}</b><span>כרטיסיות</span></div><div class="stat"><b>${sum('casesDone')}/${D.meta.counts.cases}</b><span>מקרים</span></div><div class="stat"><b>${sum('matchDone')}/${D.meta.counts.match}</b><span>התאמות</span></div>
+      </div>
+    </section>
+    <div class="continue"><div><b>${esc(c.title)}</b><span class="small">${esc(c.sub)}</span></div><button type="button" class="btn primary" data-act="${c.act}" ${args(c.a)}>${esc(c.btn)}</button></div>
+    <h2 class="section-title">${numw('c', D.topics.length)} נושאי המבחן</h2>
+    <div class="topics">${D.topics.map((t, i) => { const s = all[i]; return `<article class="topic-card" data-topic="${t.id}">
+      <span class="tnum">נושא ${i + 1}${s.lesson ? ' · הפרק נלמד' : ''}</span><h3>${esc(t.name)}</h3>
+      ${bar(s.done, s.total, `התקדמות ב${t.short}`)}
+      <div class="mini"><span>שאלות <b>${s.mcqOk}/${s.mcqN}</b></span><span>היגדים <b>${s.tfOk}/${s.tfN}</b></span><span>כרטיסיות <b>${s.cardsKnown}/${s.cardsN}</b></span></div>
+      <div class="row"><button type="button" class="btn small primary" data-act="go" ${args({ r: 'lesson', topic: t.id })}>לימוד הפרק</button><button type="button" class="btn small" data-act="mcqTopic" ${args({ t: t.id })}>תרגול 20 שאלות</button></div></article>`; }).join('')}</div>
+    <h2 class="section-title">מה עושים עכשיו</h2>
+    <div class="quick">
+      <button type="button" class="tile" data-act="examStart" ${args({ preset: 'quick' })}><b>${icon('exam')}מבחן קצר</b><span>15 שאלות, ${perTopic(15)}</span></button>
+      <button type="button" class="tile" data-act="examStart" ${args({ preset: 'full' })}><b>${icon('exam')}מבחן מלא</b><span>30 שאלות, ${perTopic(30)}</span></button>
+      <button type="button" class="tile" data-act="go" ${args({ r: 'review' })}><b>${icon('review')}חזרה על טעויות</b><span>${rev ? `${rev} פריטים מחכים לחזרה` : 'אין כרגע טעויות פתוחות'}</span></button>
+      <button type="button" class="tile" data-act="go" ${args({ r: 'practice' })}><b>${icon('practice')}כל סוגי התרגול</b><span>שאלות, כרטיסיות, היגדים, מקרים והתאמות</span></button>
+    </div>
+    <h2 class="section-title">להאזנה ולהורדה</h2>
+    <div class="quick">${D.episodes.length ? `<button type="button" class="tile" id="homeListen" data-act="go" ${args({ r: 'listen' })}><b>${icon('listen')}פרקי הפודקאסט</b><span>${D.episodes.length} פרקים, ${fmtLen(D.episodes.reduce((a, e) => a + e.seconds, 0))} · הואזנו ${heardCount()} מתוך ${D.episodes.length}</span></button>` : ''}
+      <button type="button" class="tile" id="homeBooklet" data-act="download" ${args({ url: D.meta.guide.file, name: D.meta.guide.name })}><b>${icon('down')}חוברת הקורס</b><span>הורדת החוברת להדפסה: ${numw('c', D.lessons.length)} הפרקים, טבלאות ועקרונות${D.meta.guide.pages ? ` · ${D.meta.guide.pages} עמודים` : ''}</span></button></div>
+    <section class="card" aria-labelledby="weakH"><h2 id="weakH">הצלחה לפי נושא</h2>${weakBlock()}</section>
+    <p class="small muted">האתר מבוסס על מצגות הקורס. הוא כלי לימוד למבחן, לא ייעוץ רפואי ולא תוכנית אימון אישית, והתוכן לא עבר אישור של מרצה.</p>
+  </div>`;
+}
+
+// ---------- LEARN ----------
+function renderLearn() {
+  return `<div class="view"><div class="page-head"><h1>לימוד</h1><p>${numw('m', D.lessons.length)} פרקים קצרים, כל אחד עם ${NO_SLIDES() ? 'הפניות למצגות המקור' : 'הפניות לשקופיות המקור, צילומי שקופיות'} וטבלת חזרה.</p></div>
+    <div class="list">${D.lessons.map(l => { const done = S.lessonsDone.includes(l.topic); return `<button type="button" class="item" data-topic="${l.topic}" data-act="go" ${args({ r: 'lesson', topic: l.topic })}>
+      <span class="grow"><span class="ttl">פרק ${l.n}: ${esc(l.title)}</span><span class="sub">${l.sections.length} סעיפים · ${T[l.topic].total} ${T[l.topic].unit === 'שקופית' ? 'שקופיות' : 'עמודים'} במצגת המקור</span></span>
+      ${done ? `<span class="chip ok">${icon('check', 14)}נלמד</span>` : '<span class="chip">טרם סומן</span>'}</button>`; }).join('')}</div>
+    <h2 class="section-title">חומרי עזר</h2>
+    <div class="quick">
+      <button type="button" class="tile" data-act="go" ${args({ r: 'guide' })}><b>${icon('file')}חוברת הלימוד וטבלאות</b><span>הורדת החוברת להדפסה, טבלאות השוואה ועקרונות למבחן</span></button>
+      ${D.episodes.length ? `<button type="button" class="tile" data-act="go" ${args({ r: 'listen' })}><b>${icon('listen')}פודקאסט</b><span>פרק האזנה לכל נושא</span></button>` : ''}
+      ${NO_SLIDES() ? '' : `<button type="button" class="tile" data-act="go" ${args({ r: 'sources' })}><b>${icon('slides')}מצגות הקורס</b><span>כל ${D.meta.counts.sources} השקופיות והעמודים, לפי מצגת</span></button>`}
+      <button type="button" class="tile" data-act="go" ${args({ r: 'search' })}><b>${icon('search')}חיפוש</b><span>בפרקים ובכל שאלות התרגול</span></button>
+    </div></div>`;
+}
+const figHtml = f => `<figure class="fig"><button type="button" data-act="src" ${args({ c: f.c, p: f.p })} aria-label="הגדלת השקופית: ${esc(f.alt)}"><img src="${f.file}" alt="${esc(f.alt)}" loading="lazy" width="1280" height="${f.c === 'T' ? 960 : 720}"></button><figcaption><span>${esc(f.caption)}</span><button type="button" class="cite" data-act="src" ${args({ c: f.c, p: f.p })}><bdi>${f.c}:${f.p}</bdi></button></figcaption></figure>`;
+const tableHtml = t => `<div class="tbl-wrap"><table><caption class="sr">${esc(t.title)}</caption><thead><tr>${t.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="refs"><span>מקור במצגת</span> ${t.note}</p>` : ''}`;
+function renderLesson() {
+  const L = D.lessons.find(l => l.topic === view.topic), t = T[L.topic]; const figs = D.figures.filter(f => f.topic === L.topic);
+  const loose = figs.filter(f => !f.section); const tbl = D.tables.find(x => x.topic === L.topic); const done = S.lessonsDone.includes(L.topic);
+  const i = D.lessons.indexOf(L), prev = D.lessons[i - 1], next = D.lessons[i + 1];
+  return `<div class="view" data-topic="${L.topic}">${backBtn('learn', 'כל הפרקים')}
+    <header class="card lesson-head"><div class="page-head"><p class="eyebrow"><span class="tchip">פרק ${L.n} מתוך ${D.lessons.length}</span>${done ? '<span class="chip ok">נלמד</span>' : ''}</p><h1>${esc(L.title)}</h1><p><b>מטרת הפרק:</b> ${L.goal}</p></div>
+      <div class="note"><b>לפני שמתחילים:</b> ${esc(t.caution)}</div>
+      <nav aria-label="תוכן הפרק"><ol class="toc">${L.sections.map(s => `<li><button type="button" data-act="jump" ${args({ id: `sec-${L.topic}-${s.n}` })}><span class="n">${s.n}.</span><span>${esc(s.title)}</span></button></li>`).join('')}</ol></nav>
+    </header>
+    <div class="prose" id="lessonBody">${L.sections.map(s => `<section id="sec-${L.topic}-${s.n}" aria-labelledby="h-${L.topic}-${s.n}"><h2 id="h-${L.topic}-${s.n}"><span class="n">${s.n}</span><span>${esc(s.title)}</span></h2>${s.html}${figs.filter(f => f.section === s.n).map(figHtml).join('')}</section>`).join('')}
+      ${loose.length ? `<section aria-label="שקופיות מהמצגת"><h2>שקופיות מהמצגת</h2>${loose.map(figHtml).join('')}</section>` : ''}
+    </div>
+    ${L.boxes.map(b => `<section class="box"><h2>${esc(b.title)}</h2><ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}
+    <section class="box"><h2>שאלת חזרה</h2><p>${L.review}</p></section>
+    ${tbl ? `<section class="card flat" aria-labelledby="tblH"><h2 id="tblH">טבלת חזרה: ${esc(tbl.title)}</h2>${tableHtml(tbl)}</section>` : ''}
+    <button type="button" class="done-toggle" id="doneToggle" data-act="lessonDone" ${args({ t: L.topic })} aria-pressed="${done}"><span class="box-ic">${icon('check', 18)}</span><span>${done ? 'הפרק סומן כנלמד' : 'סימון הפרק כנלמד'}</span></button>
+    <section class="card" aria-labelledby="prH"><h2 id="prH">תרגול הנושא</h2><div class="row">
+      <button type="button" class="btn primary" data-act="mcqTopic" ${args({ t: L.topic })}>20 שאלות אמריקאיות</button><button type="button" class="btn" data-act="cardsTopic" ${args({ t: L.topic })}>12 כרטיסיות</button>
+      <button type="button" class="btn" data-act="tfTopic" ${args({ t: L.topic })}>8 היגדים</button><button type="button" class="btn" data-act="listTopic" ${args({ r: 'cases', t: L.topic })}>4 מקרים</button><button type="button" class="btn" data-act="listTopic" ${args({ r: 'match', t: L.topic })}>3 התאמות</button>${D.episodes.filter(e => e.topic === L.topic).map(e => `<button type="button" class="btn" data-act="playEp" ${args({ id: e.id })}>${icon('listen', 16)}פודקאסט: פרק ${e.n}</button>`).join('')}</div></section>
+    <div class="row between">${prev ? `<button type="button" class="btn" data-act="go" ${args({ r: 'lesson', topic: prev.topic })}>${icon('prev', 16)}פרק ${prev.n}</button>` : '<span></span>'}${next ? `<button type="button" class="btn" data-act="go" ${args({ r: 'lesson', topic: next.topic })}>פרק ${next.n}${icon('next', 16)}</button>` : ''}</div>
+  </div>`;
+}
+function renderGuide() {
+  const g = D.meta.guide;
+  return `<div class="view">${backBtn('learn', 'לימוד')}<div class="page-head"><h1>חוברת הלימוד וטבלאות חזרה</h1><p>החוברת המודפסת מכילה את ${numw('c', D.lessons.length)} הפרקים, טבלאות ההשוואה ועקרונות המבחן. כל התרגול נמצא כאן באתר.</p></div>
+    <section class="card"><h2>חוברת להדפסה</h2><p class="small muted">קובץ <bdi>PDF</bdi> אחד${g.pages ? `, ${g.pages} עמודים` : ''}${g.bytes ? `, <bdi>${(g.bytes / 1024).toFixed(0)} KB</bdi>` : ''}. זהה בתוכנו לפרקים שבאתר.</p>
+      <div class="row"><button type="button" class="btn primary" id="guideDl" data-act="download" ${args({ url: g.file, name: g.name })}>${icon('down')}הורדת החוברת</button><button type="button" class="btn" data-act="go" ${args({ r: 'learn' })}>קריאה באתר</button></div></section>
+    <section class="box"><h2>מקרא מקורות</h2><ul>${D.topics.map(t => `<li><bdi><b>${t.code}</b></bdi> = ${esc(t.name)} (מספר ${t.unit}, ${t.total} בסך הכול)</li>`).join('')}</ul><p class="small muted">לדוגמה, <bdi>E:18</bdi> הוא עמוד 18 במצגת על הגיל השלישי. ${NO_SLIDES() ? 'המצגות המקוריות אינן כלולות בעותק הזה של האתר.' : 'לחיצה על הפניה פותחת את השקופית עצמה.'}</p></section>
+    <h2 class="section-title">טבלאות השוואה לחזרה מהירה</h2>
+    ${D.tables.map(t => `<section class="card flat" data-topic="${t.topic}"><h3><span class="tchip">${esc(t.title)}</span></h3>${tableHtml(t)}</section>`).join('')}
+    <section class="box"><h2>עקרונות למבחן</h2><ol>${D.meta.principles.map(p => `<li>${p}</li>`).join('')}</ol></section>
+  </div>`;
+}
+
+// ---------- PODCAST ----------
+// One episode per topic (mapped by title). Marking as heard never re-renders the page: that would stop a playing episode.
+const fmtLen = sec => { const m = Math.round(sec / 60); const h = Math.floor(m / 60), r = m % 60; return m >= 60 ? `${h === 1 ? 'שעה' : h === 2 ? 'שעתיים' : h + ' שעות'}${r ? ` ו-${r} דקות` : ''}` : `${m} דקות`; };
+const heardCount = () => D.episodes.filter(e => S.listened[e.id]).length;
+function renderListen() {
+  const total = D.episodes.reduce((a, e) => a + e.seconds, 0);
+  return `<div class="view"><div class="page-head"><h1>פודקאסט</h1><p>${D.episodes.length} פרקי האזנה, אחד לכל נושא, ${fmtLen(total)} בסך הכול. ההאזנה משלימה את הפרקים ואת התרגול ואינה מחליפה אותם.</p></div>
+    <p class="small muted" id="heardCount">הואזנו ${heardCount()} מתוך ${D.episodes.length}</p>
+    <div class="eps">${D.episodes.map(e => `<article class="ep" id="ep-${e.id}" data-topic="${e.topic}"><span class="tchip">פרק ${e.n} · ${esc(T[e.topic].short)} · ${fmtLen(e.seconds)}</span><h2>${esc(e.title)}</h2>
+      <audio controls preload="none" src="${esc(e.src)}" data-ep="${e.id}" aria-label="נגן: ${esc(e.title)}"></audio>
+      <div class="row between"><label class="check" for="heard-${e.id}"><input type="checkbox" id="heard-${e.id}" data-change="listened" data-ep="${e.id}" ${S.listened[e.id] ? 'checked' : ''}><span>הואזן</span></label>
+        <span class="row"><button type="button" class="btn small" data-act="go" ${args({ r: 'lesson', topic: e.topic })}>לפרק הלימוד</button><button type="button" class="btn small" data-act="download" ${args({ url: e.src, name: `Ofer_Final_Exam_Podcast_${String(e.n).padStart(2, '0')}.m4a` })}>${icon('down', 16)}הורדה</button></span></div></article>`).join('')}</div>
+    <p class="small muted">הפרקים שויכו לנושאים לפי שמם. פרק שמסתיים מסומן כהואזן.</p></div>`;
+}
+function syncListened(id) {
+  document.querySelectorAll(`input[data-change="listened"][data-ep="${id}"]`).forEach(x => { x.checked = !!S.listened[id]; });
+  const c = $('#heardCount'); if (c) c.textContent = `הואזנו ${heardCount()} מתוך ${D.episodes.length}`;
+}
+
+// ---------- SOURCES ----------
+const srcImg = (c, p) => `src/${c}/${pad3(p)}.webp`;
+function slideBlock(c, p) {
+  const t = DECK[c], s = D.sources[c][p - 1];
+  return `<div class="slide"><img src="${srcImg(c, p)}" alt="${esc(t.name)}, ${t.unit} ${p}${s.text ? '' : ' (שקופית ללא טקסט מחולץ)'}" width="1280" height="${c === 'T' ? 960 : 720}" data-fallback="1"></div>
+    ${s.text ? `<details${c === 'T' ? '' : ''}><summary>הטקסט שחולץ מה${t.unit === 'שקופית' ? 'שקופית' : 'עמוד'}</summary><div class="srctext" dir="auto">${esc(s.text)}</div></details>` : `<p class="small muted">ב${t.unit === 'שקופית' ? 'שקופית' : 'עמוד'} הזה אין טקסט שניתן לחלץ. התוכן מופיע בתמונה בלבד.</p>`}`;
+}
+const pager = (c, p, act) => { const t = DECK[c]; return `<div class="pager"><button type="button" class="btn small" data-act="${act}" ${args({ c, p: p - 1 })} ${p <= 1 ? 'disabled' : ''}>${icon('prev', 16)}הקודם</button>
+  <label class="sr" for="${act}Num">מספר ${t.unit}</label><input type="number" id="${act}Num" min="1" max="${t.total}" value="${p}" data-change="${act}" data-c="${c}" inputmode="numeric"><span class="small muted">מתוך ${t.total}</span>
+  <button type="button" class="btn small" data-act="${act}" ${args({ c, p: p + 1 })} ${p >= t.total ? 'disabled' : ''}>הבא${icon('next', 16)}</button></div>`; };
+function renderSources() {
+  const { c, p } = view.src; const t = DECK[c]; const deck = D.meta.decks.find(d => d.c === c);
+  return `<div class="view">${backBtn('learn', 'לימוד')}<div class="page-head"><h1>מצגות הקורס</h1><p>${numw('f', D.topics.length)} מצגות המקור, ${D.meta.counts.sources} שקופיות ועמודים. החומר מיועד ללימוד פרטי בלבד.</p></div>
+    <div class="seg" role="group" aria-label="בחירת מצגת">${D.topics.map(x => `<button type="button" data-topic="${x.id}" data-act="srcGo" ${args({ c: x.code, p: 1 })} aria-pressed="${x.code === c}"><bdi>${x.code}</bdi> ${esc(x.short)}</button>`).join('')}</div>
+    <section class="card" data-topic="${t.id}" aria-labelledby="deckH"><div class="row between"><h2 id="deckH"><span class="tchip">${esc(t.name)}</span></h2><button type="button" class="btn small" data-act="download" ${args({ url: deck.file, name: deck.name })}>${icon('down', 16)}הורדת המצגת</button></div>
+      ${deck.exported ? '<p class="small muted">המצגת המקורית היא קובץ <bdi>PowerPoint</bdi>. כאן מוצג ייצוא שלה לתמונות ול-<bdi>PDF</bdi>.</p>' : ''}
+      ${pager(c, p, 'srcGo')}<div id="slideHost">${slideBlock(c, p)}</div></section></div>`;
+}
+function openSrc(c, p) {
+  const t = DECK[c]; if (!t) return; p = Math.min(Math.max(1, p | 0), t.total); view.sheetSrc = { c, p };
+  openSheet(`<div class="sheet-head"><h2 id="sheetTitle" data-topic="${t.id}"><span class="tchip">${esc(t.name)} · ${t.unit} ${p}</span></h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="סגירה" data-autofocus>${icon('x', 18)}</button></div>
+    ${slideBlock(c, p)}${pager(c, p, 'src')}`);
+}
+
+// ---------- PRACTICE HUB ----------
+function renderPractice() {
+  const all = D.topics.map(t => topicStats(t.id)); const sum = k => all.reduce((a, s) => a + s[k], 0);
+  const tile = (r, ic, title, sub, a, b) => `<button type="button" class="item" data-act="go" ${args({ r })}>${icon(ic, 24)}<span class="grow"><span class="ttl">${title}</span><span class="sub">${sub}</span></span><span class="chip num">${a}/${b}</span></button>`;
+  return `<div class="view"><div class="page-head"><h1>תרגול</h1><p>כל התרגול נמצא כאן באתר: חמישה סוגים, לפי נושא או על כל החומר.</p></div>
+    <div class="list">
+      ${tile('mcq', 'mcq', 'שאלות אמריקאיות', `${D.meta.counts.mcq} שאלות, 20 לכל נושא, עם הסבר אחרי כל תשובה`, sum('mcqOk'), D.meta.counts.mcq)}
+      ${tile('cards', 'cards', 'כרטיסיות', `${D.meta.counts.cards} כרטיסיות להפיכה, עם סימון יודעת או עוד לא`, sum('cardsKnown'), D.meta.counts.cards)}
+      ${tile('tf', 'tf', 'נכון או לא נכון', `${D.meta.counts.tf} היגדים עם הסבר`, sum('tfOk'), D.meta.counts.tf)}
+      ${tile('cases', 'cases', 'מקרי תרגול', `${D.meta.counts.cases} מקרים מעשיים עם תשובת מודל ומחוון`, sum('casesDone'), D.meta.counts.cases)}
+      ${tile('match', 'match', 'תרגילי התאמה', `${D.meta.counts.match} תרגילים, 4 זוגות בכל אחד`, sum('matchDone'), D.meta.counts.match)}
+    </div>
+    <div class="quick"><button type="button" class="tile" data-act="go" ${args({ r: 'review' })}><b>${icon('review')}חזרה על טעויות</b><span>${reviewCount()} פריטים פתוחים</span></button><button type="button" class="tile" data-act="go" ${args({ r: 'exam' })}><b>${icon('exam')}מבחני דמה</b><span>15, 30 או מספר שאלות לבחירתך</span></button></div></div>`;
+}
+
+// ---------- MCQ ----------
+const FILTERS = [['all', 'כל השאלות'], ['new', 'שעוד לא נענו'], ['wrong', 'טעויות בלבד'], ['marked', 'מסומנות']];
+function mcqPool(setup) {
+  return byTopic(D.mcq, setup.topic).filter(q => setup.filter === 'new' ? !S.mcq[q.id] : setup.filter === 'wrong' ? (S.mcq[q.id] && S.mcq[q.id].last === 0) : setup.filter === 'marked' ? S.marked.includes(q.id) : true);
+}
+function startMcq(ids, origin) { view.mcq = { ids, i: 0, cur: null, results: {}, done: false, origin: origin || 'mcq' }; nextMcq(0); }
+function nextMcq(i) { const s = view.mcq; s.i = i; if (i >= s.ids.length) { s.done = true; s.cur = null; return; } s.cur = { order: shuffle([0, 1, 2, 3]), pick: null }; }
+function optionsHtml(q, order, pick, { act, reveal }) {
+  return `<div class="opts" role="group" aria-labelledby="stem">${order.map((orig, k) => {
+    const isKey = orig === q.correct, chosen = pick === orig; const cls = reveal ? (isKey ? ' right' : chosen ? ' wrong' : '') : '';
+    const mark = reveal ? (isKey ? icon('check', 20) + '<span class="sr">התשובה הנכונה</span>' : chosen ? icon('x', 20) + '<span class="sr">התשובה שבחרת</span>' : '') : '';
+    return `<button type="button" class="opt${cls}" ${act ? `data-act="${act}" ${args({ k })}` : ''} ${reveal ? 'disabled' : ''} ${!reveal && act === 'examPick' ? `aria-pressed="${chosen}"` : ''}><span class="okey" aria-hidden="true">${HE[k]}</span><span class="otxt">${esc(q.options[orig])}</span><span class="omark">${mark}</span></button>`;
+  }).join('')}</div>`;
+}
+function feedbackHtml(q, ok, extra = '') {
+  return `<div class="feedback ${ok ? 'ok' : 'bad'}" id="feedback" tabindex="-1"><p class="verdict">${icon(ok ? 'check' : 'x', 20)}${ok ? 'תשובה נכונה' : 'תשובה שגויה'}</p>${extra}<p class="expl">${esc(q.explanation)}</p>${q.note ? `<p class="gnote"><b>שימי לב:</b> ${esc(q.note)}</p>` : ''}${srcBtn(q.ref)}</div>`;
+}
+function renderMcq() {
+  const s = view.mcq;
+  if (!s) {
+    const su = view.mcqSetup; const pool = mcqPool(su); const n = su.size === 'all' ? pool.length : Math.min(su.size, pool.length);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>שאלות אמריקאיות</h1><p>ההסבר מופיע מיד אחרי כל תשובה. סדר התשובות מתערבב בכל פעם.</p></div>
+      <section class="card"><fieldset><legend>נושא</legend>${topicSeg('mcqSet', su.topic)}</fieldset>
+        <fieldset><legend>אילו שאלות</legend>${seg('mcqSet', 'f', su.filter, FILTERS, 'סינון שאלות')}</fieldset>
+        <fieldset><legend>כמה שאלות בסבב</legend>${seg('mcqSet', 'n', su.size, [[10, '10'], [20, '20'], ['all', 'הכול']], 'מספר שאלות')}</fieldset>
+        <p class="small muted" id="mcqCount">${pool.length ? `${pool.length} שאלות מתאימות, ${n} בסבב הזה.` : 'אין שאלות שמתאימות לבחירה הזאת.'}</p>
+        <button type="button" class="btn primary" data-act="mcqStart" ${pool.length ? '' : 'disabled'}>התחלת סבב</button></section></div>`;
+  }
+  if (s.done) {
+    const ids = s.ids.filter(id => id in s.results), ok = ids.filter(id => s.results[id]).length, wrong = ids.filter(id => !s.results[id]);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>סיכום הסבב</h1></div>
+      <section class="card"><p class="score">${ok} מתוך ${ids.length}</p><p class="muted">${ids.length ? `${pct(ok, ids.length)}% הצלחה בסבב הזה.` : 'לא נענו שאלות בסבב הזה.'}</p>
+        <div class="row">${wrong.length ? `<button type="button" class="btn primary" data-act="mcqIds" ${args({ ids: wrong })}>תרגול חוזר של ${wrong.length} הטעויות</button>` : ''}<button type="button" class="btn" data-act="mcqReset">סבב חדש</button><button type="button" class="btn" data-act="go" ${args({ r: 'review' })}>חזרה על טעויות</button></div></section>
+      ${wrong.length ? `<h2 class="section-title">השאלות שטעית בהן</h2><div class="list">${wrong.map(id => { const q = Q[id]; return `<div class="review-item" data-topic="${q.topic}"><p class="stem">${esc(q.stem)}</p><p><b>התשובה הנכונה:</b> ${esc(q.options[q.correct])}</p><p class="small muted">${esc(q.explanation)}</p></div>`; }).join('')}</div>` : ''}</div>`;
+  }
+  const q = Q[s.ids[s.i]], cur = s.cur, answered = cur.pick !== null, ok = answered && cur.pick === q.correct;
+  return `<div class="view">${backBtn(s.origin === 'review' ? 'review' : 'practice', s.origin === 'review' ? 'חזרה על טעויות' : 'תרגול')}
+    <div class="progress-line"><span class="num">שאלה ${s.i + 1} מתוך ${s.ids.length}</span>${bar(s.i + (answered ? 1 : 0), s.ids.length, 'התקדמות בסבב')}</div>
+    <article class="qcard" data-topic="${q.topic}" data-qid="${q.id}"><div class="qmeta">${tchip(q.topic)}${markBtn(q.id)}</div>
+      <h1 class="stem" id="stem">${esc(q.stem)}</h1>
+      ${optionsHtml(q, cur.order, cur.pick, { act: 'mcqPick', reveal: answered })}
+      ${answered ? feedbackHtml(q, ok, ok ? '' : `<p><b>התשובה הנכונה:</b> ${esc(q.options[q.correct])}</p>`) : '<p class="small muted">אפשר לבחור גם במקשים 1 עד 4.</p>'}
+      <div class="row between"><button type="button" class="btn small" data-act="mcqEnd">סיום הסבב</button>${answered ? `<button type="button" class="btn primary" id="nextBtn" data-act="mcqNext">${s.i + 1 < s.ids.length ? 'השאלה הבאה' : 'לסיכום'}${icon('next', 16)}</button>` : ''}</div>
+    </article></div>`;
+}
+
+// ---------- TRUE / FALSE ----------
+function tfPool(su) { return byTopic(D.tf, su.topic).filter(q => su.filter === 'new' ? !S.tf[q.id] : su.filter === 'wrong' ? (S.tf[q.id] && S.tf[q.id].last === 0) : true); }
+function renderTf() {
+  const s = view.tfs;
+  if (!s) {
+    const su = view.tfSetup, pool = tfPool(su);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>נכון או לא נכון</h1><p>${D.meta.counts.tf} היגדים. אחרי כל תשובה מופיע הסבר.</p></div>
+      <section class="card"><fieldset><legend>נושא</legend>${topicSeg('tfSet', su.topic)}</fieldset><fieldset><legend>אילו היגדים</legend>${seg('tfSet', 'f', su.filter, FILTERS.slice(0, 3).map(([v, l]) => [v, l.replace('השאלות', 'ההיגדים')]), 'סינון היגדים')}</fieldset>
+        <p class="small muted">${pool.length ? `${pool.length} היגדים בסבב.` : 'אין היגדים שמתאימים לבחירה הזאת.'}</p><button type="button" class="btn primary" data-act="tfStart" ${pool.length ? '' : 'disabled'}>התחלת סבב</button></section></div>`;
+  }
+  if (s.done) {
+    const ids = s.ids.filter(id => id in s.results), ok = ids.filter(id => s.results[id]).length, wrong = ids.filter(id => !s.results[id]);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>סיכום הסבב</h1></div><section class="card"><p class="score">${ok} מתוך ${ids.length}</p>
+      <div class="row">${wrong.length ? `<button type="button" class="btn primary" data-act="tfIds" ${args({ ids: wrong })}>תרגול חוזר של ${wrong.length} הטעויות</button>` : ''}<button type="button" class="btn" data-act="tfReset">סבב חדש</button></div></section>
+      ${wrong.length ? `<div class="list">${wrong.map(id => { const q = Q[id]; return `<div class="review-item" data-topic="${q.topic}"><p class="stem">${esc(q.statement)}</p><p><b>ההיגד ${q.answer ? 'נכון' : 'לא נכון'}.</b> ${esc(q.explanation)}</p></div>`; }).join('')}</div>` : ''}</div>`;
+  }
+  const q = Q[s.ids[s.i]], answered = s.pick !== null, ok = answered && s.pick === q.answer;
+  const b = (val, label) => `<button type="button" class="btn${answered ? (q.answer === val ? ' right' : s.pick === val ? ' wrong' : '') : ''}" data-act="tfPick" ${args({ v: val })} ${answered ? 'disabled' : ''}>${label}</button>`;
+  return `<div class="view">${backBtn(s.origin === 'review' ? 'review' : 'practice', s.origin === 'review' ? 'חזרה על טעויות' : 'תרגול')}
+    <div class="progress-line"><span class="num">היגד ${s.i + 1} מתוך ${s.ids.length}</span>${bar(s.i + (answered ? 1 : 0), s.ids.length, 'התקדמות בסבב')}</div>
+    <article class="qcard" data-topic="${q.topic}" data-qid="${q.id}"><div class="qmeta">${tchip(q.topic)}</div><h1 class="stem" id="stem">${esc(q.statement)}</h1>
+      <div class="tf-btns" role="group" aria-labelledby="stem">${b(true, 'נכון')}${b(false, 'לא נכון')}</div>
+      ${answered ? feedbackHtml(q, ok, `<p><b>ההיגד ${q.answer ? 'נכון' : 'לא נכון'}.</b></p>`) : ''}
+      <div class="row between"><button type="button" class="btn small" data-act="tfEnd">סיום הסבב</button>${answered ? `<button type="button" class="btn primary" id="nextBtn" data-act="tfNext">${s.i + 1 < s.ids.length ? 'ההיגד הבא' : 'לסיכום'}${icon('next', 16)}</button>` : ''}</div></article></div>`;
+}
+
+// ---------- FLASHCARDS ----------
+function cardPool(su) { return byTopic(D.cards, su.topic).filter(c => su.filter === 'again' ? S.cards[c.id] === 'again' : su.filter === 'open' ? S.cards[c.id] !== 'known' : true); }
+function renderCards() {
+  const s = view.cs;
+  if (!s) {
+    const su = view.cardSetup, pool = cardPool(su); const known = byTopic(D.cards, su.topic).filter(c => S.cards[c.id] === 'known').length;
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>כרטיסיות</h1><p>קוראים את השאלה, עונים בראש, הופכים ומסמנים אם ידעת.</p></div>
+      <section class="card"><fieldset><legend>נושא</legend>${topicSeg('cardSet', su.topic)}</fieldset><fieldset><legend>אילו כרטיסיות</legend>${seg('cardSet', 'f', su.filter, [['all', 'כל הכרטיסיות'], ['open', 'שעוד לא ידעתי'], ['again', 'שסומנו עוד לא']], 'סינון כרטיסיות')}</fieldset>
+        <p class="small muted">${pool.length} כרטיסיות בסבב. ${known} מתוך ${byTopic(D.cards, su.topic).length} כבר סומנו כידועות.</p><button type="button" class="btn primary" data-act="cardStart" ${pool.length ? '' : 'disabled'}>התחלה</button></section></div>`;
+  }
+  if (s.done) return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>סיום הסבב</h1></div><section class="card"><p class="score">${s.known} מתוך ${s.ids.length}</p><p class="muted">כרטיסיות שסימנת כידועות בסבב הזה.</p>
+      <div class="row">${s.again.length ? `<button type="button" class="btn primary" data-act="cardIds" ${args({ ids: s.again })}>חזרה על ${s.again.length} שסומנו עוד לא</button>` : ''}<button type="button" class="btn" data-act="cardReset">סבב חדש</button></div></section></div>`;
+  const c = Q[s.ids[s.i]]; const st = S.cards[c.id];
+  return `<div class="view">${backBtn(s.origin === 'review' ? 'review' : 'practice', s.origin === 'review' ? 'חזרה על טעויות' : 'תרגול')}
+    <h1 class="sr">כרטיסיות</h1><div class="progress-line"><span class="num">כרטיסייה ${s.i + 1} מתוך ${s.ids.length}</span>${bar(s.i, s.ids.length, 'התקדמות בסבב')}</div>
+    <div data-topic="${c.topic}" data-qid="${c.id}"><button type="button" class="flash" id="flash" data-act="cardFlip" aria-expanded="${s.flipped}" aria-controls="cardBack">
+      <span class="row between"><span class="tchip">${esc(T[c.topic].short)}</span>${st ? `<span class="chip ${st === 'known' ? 'ok' : 'flag'}">${st === 'known' ? 'סומנה כידועה' : 'סומנה עוד לא'}</span>` : ''}</span>
+      <span class="side-lbl">שאלה</span><span class="front">${esc(c.front)}</span>
+      <span class="back" id="cardBack" ${s.flipped ? '' : 'hidden'}><span class="side-lbl">תשובה</span><b>${esc(c.back[0])}</b>${c.back.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</span>
+      ${s.flipped ? '' : '<span class="hint">לחיצה או מקש רווח הופכים את הכרטיסייה</span>'}</button></div>
+    ${s.flipped ? `<div class="rate" role="group" aria-label="האם ידעת את התשובה"><button type="button" class="btn know" id="knowBtn" data-act="cardRate" ${args({ r: 'known' })}>${icon('check', 18)}ידעתי</button><button type="button" class="btn again" data-act="cardRate" ${args({ r: 'again' })}>${icon('review', 18)}עוד לא</button></div><div aria-live="polite" class="sr">${esc(c.back.join('. '))}</div>` : ''}
+    <div class="row between"><button type="button" class="btn small" data-act="cardNav" ${args({ d: -1 })} ${s.i ? '' : 'disabled'}>${icon('prev', 16)}הקודמת</button><button type="button" class="btn small" data-act="cardEnd">סיום</button><button type="button" class="btn small" data-act="cardNav" ${args({ d: 1 })}>דילוג${icon('next', 16)}</button></div></div>`;
+}
+
+// ---------- CASES ----------
+function renderCases() {
+  if (!view.caseId) {
+    const list = byTopic(D.cases, view.listTopic);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>מקרי תרגול</h1><p>קוראים את המקרה, כותבים את הנימוק שלך, ורק אז משווים לתשובת המודל ולמחוון. אין כאן ציון אוטומטי.</p></div>
+      ${topicSeg('listSet', view.listTopic)}<div class="list">${list.map(c => { const st = S.cases[c.id]; return `<button type="button" class="item" data-topic="${c.topic}" data-act="caseOpen" ${args({ id: c.id })}><span class="grow"><span class="ttl">${esc(c.scenario.length > 90 ? c.scenario.slice(0, 88) + '…' : c.scenario)}</span><span class="sub">${esc(T[c.topic].short)}</span></span>${st && st.revealed ? `<span class="chip ok">${st.checks.filter(Boolean).length}/4 במחוון</span>` : st && st.notes ? '<span class="chip flag">בתהליך</span>' : '<span class="chip">חדש</span>'}</button>`; }).join('')}</div>
+      <p class="small muted">המקרים מדגימים שיקול דעת מקצועי לצורכי לימוד. הם אינם ייעוץ רפואי ואינם מרשם אימון אישי.</p></div>`;
+  }
+  const c = Q[view.caseId], st = S.cases[c.id] || { notes: '', revealed: false, checks: [0, 0, 0, 0] }; const list = D.cases, i = list.indexOf(c);
+  return `<div class="view">${backBtn('cases', 'כל המקרים')}
+    <article class="qcard" data-topic="${c.topic}" data-qid="${c.id}"><div class="qmeta">${tchip(c.topic)}<span>מקרה ${i + 1} מתוך ${list.length}</span></div>
+      <h1 class="stem" id="stem">המקרה</h1><p class="scenario">${esc(c.scenario)}</p><p><b>${esc(c.question)}</b></p>
+      <div class="field"><label for="caseNotes">הנימוק שלך</label><textarea id="caseNotes" data-input="caseNotes" dir="rtl" placeholder="מה היית בודקת, מה היית בוחרת ולמה" ${st.revealed ? '' : ''}>${esc(st.notes)}</textarea><span class="small muted">הטקסט נשמר אוטומטית. הוא לא נבדק על ידי מחשב.</span></div>
+      ${st.revealed ? `<div class="compare"><div class="pane"><h3>התשובה שלך</h3><p>${st.notes.trim() ? esc(st.notes) : '<span class="muted">לא נכתב נימוק.</span>'}</p></div><div class="pane" id="modelPane" tabindex="-1"><h3>תשובת המודל</h3><p>${esc(c.model)}</p></div></div>
+        <fieldset><legend>השוואה עצמית: מה מהמחוון הופיע בתשובה שלך</legend>${c.rubric.map((r, k) => `<label class="check" for="rub${k}"><input type="checkbox" id="rub${k}" data-change="caseCheck" data-k="${k}" ${st.checks[k] ? 'checked' : ''}><span>${esc(r)}</span></label>`).join('')}</fieldset>
+        <p class="small muted" id="rubCount" aria-live="polite">סימנת ${st.checks.filter(Boolean).length} מתוך 4 נקודות במחוון.</p>
+        <p class="note">מקרה לימודי. אינו ייעוץ רפואי ואינו מרשם אימון אישי.</p>${srcBtn(c.ref)}`
+        : `<button type="button" class="btn primary" id="revealBtn" data-act="caseReveal">הצגת תשובת המודל והמחוון</button>`}
+      <div class="row between"><button type="button" class="btn small" data-act="caseOpen" ${args({ id: (list[i - 1] || {}).id })} ${i ? '' : 'disabled'}>${icon('prev', 16)}המקרה הקודם</button><button type="button" class="btn small" data-act="caseOpen" ${args({ id: (list[i + 1] || {}).id })} ${i + 1 < list.length ? '' : 'disabled'}>המקרה הבא${icon('next', 16)}</button></div>
+    </article></div>`;
+}
+
+// ---------- MATCHING ----------
+function startMatch(id) { view.ms = { id, L: shuffle([0, 1, 2, 3]), R: shuffle([0, 1, 2, 3]), pairs: {}, sel: null, checked: false }; }
+function renderMatch() {
+  const s = view.ms;
+  if (!s) {
+    const list = byTopic(D.match, view.listTopic);
+    return `<div class="view">${backBtn('practice', 'תרגול')}<div class="page-head"><h1>תרגילי התאמה</h1><p>בוחרים מונח, ואז את ההסבר שמתאים לו. אפשר במגע, בעכבר או במקלדת.</p></div>
+      ${topicSeg('listSet', view.listTopic)}<div class="list">${list.map(m => { const st = S.match[m.id]; return `<button type="button" class="item" data-topic="${m.topic}" data-act="matchOpen" ${args({ id: m.id })}><span class="grow"><span class="ttl">${esc(m.title)}</span><span class="sub">${esc(T[m.topic].short)} · 4 זוגות</span></span>${st ? `<span class="chip ${st.best === 4 ? 'ok' : 'flag'}">${st.best}/4</span>` : '<span class="chip">חדש</span>'}</button>`; }).join('')}</div></div>`;
+  }
+  const m = Q[s.id]; const tagOf = li => s.L.indexOf(li) + 1; const leftOfRight = ri => Object.keys(s.pairs).find(l => s.pairs[l] === ri);
+  const all = Object.keys(s.pairs).length === 4; const score = s.checked ? [0, 1, 2, 3].filter(l => s.pairs[l] === l).length : 0; const list = D.match, i = list.indexOf(m);
+  const item = (side, idx) => {
+    const paired = side === 'L' ? idx in s.pairs : leftOfRight(idx) !== undefined; const li = side === 'L' ? idx : +leftOfRight(idx);
+    const text = side === 'L' ? m.pairs[idx].left : m.pairs[idx].right; const sel = s.sel && s.sel.side === side && s.sel.idx === idx;
+    const ok = s.checked && paired && s.pairs[li] === li; const other = paired ? (side === 'L' ? m.pairs[s.pairs[li]].right : m.pairs[li].left) : '';
+    return `<button type="button" class="mitem${s.checked ? (ok ? ' right' : ' wrong') : ''}" data-act="matchTap" ${args({ side, idx })} data-side="${side}" ${paired ? `data-pair="${tagOf(li)}"` : ''} aria-pressed="${!!sel}" ${s.checked ? 'disabled' : ''}
+      aria-label="${esc(text)}${paired ? `. מחובר אל: ${esc(other)}` : '. עדיין ללא זוג'}${s.checked ? (ok ? '. התאמה נכונה' : '. התאמה שגויה') : ''}"><span class="tag" aria-hidden="true">${paired ? tagOf(li) : ''}</span><span>${esc(text)}</span></button>`;
+  };
+  return `<div class="view">${backBtn('match', 'כל התרגילים')}
+    <article class="qcard" data-topic="${m.topic}" data-qid="${m.id}"><div class="qmeta">${tchip(m.topic)}<span>תרגיל ${i + 1} מתוך ${list.length}</span></div><h1 class="stem" id="stem">${esc(m.title)}</h1>
+      <p class="small muted">${s.checked ? '' : 'בחרי פריט מעמודה אחת ואז את בן הזוג שלו בעמודה השנייה. לחיצה על פריט מחובר מנתקת אותו.'}</p>
+      <div class="match"><div class="mcol"><h3>מונח</h3>${s.L.map(x => item('L', x)).join('')}</div><div class="mcol"><h3>הסבר</h3>${s.R.map(x => item('R', x)).join('')}</div></div>
+      ${s.checked ? `<div class="feedback ${score === 4 ? 'ok' : 'bad'}" id="feedback" tabindex="-1"><p class="verdict">${icon(score === 4 ? 'check' : 'x', 20)}${score} מתוך 4 התאמות נכונות</p><ul class="answers">${m.pairs.map(p => `<li><b>${esc(p.left)}</b><span>${esc(p.right)}</span></li>`).join('')}</ul>${srcBtn(m.ref)}</div>
+        <div class="row"><button type="button" class="btn primary" data-act="matchOpen" ${args({ id: m.id })}>ניסיון נוסף</button>${list[i + 1] ? `<button type="button" class="btn" data-act="matchOpen" ${args({ id: list[i + 1].id })}>התרגיל הבא${icon('next', 16)}</button>` : ''}</div>`
+        : `<div class="row"><button type="button" class="btn primary" id="matchCheck" data-act="matchCheck" ${all ? '' : 'disabled'}>בדיקה</button><button type="button" class="btn" data-act="matchClear" ${Object.keys(s.pairs).length ? '' : 'disabled'}>ניקוי</button><span class="small muted" aria-live="polite">${Object.keys(s.pairs).length} מתוך 4 זוגות חוברו</span></div>`}
+    </article></div>`;
+}
+
+// ---------- EXAMS ----------
+const PRESET = { quick: { label: 'מבחן קצר', n: 15 }, full: { label: 'מבחן מלא', n: 30 }, custom: { label: 'מבחן אישי' } };
+const SEC_PER_Q = 60;
+function pickExamIds(n, topics) {
+  const k = topics.length, base = Math.floor(n / k); const rem = n - base * k; const ids = [];
+  shuffle(topics).forEach((t, i) => { ids.push(...shuffle(D.mcq.filter(q => q.topic === t)).slice(0, base + (i < rem ? 1 : 0)).map(q => q.id)); });
+  return shuffle(ids);
+}
+function newExam(preset, n, topics, timer) {
+  const ids = pickExamIds(n, topics);
+  S.activeExam = { id: 'ex-' + Date.now().toString(36), preset, n: ids.length, topics, timer: timer ? ids.length * SEC_PER_Q : 0, elapsed: 0, startedAt: nowISO(), i: 0, items: ids.map(q => ({ q, order: shuffle([0, 1, 2, 3]), pick: null, flag: false })) };
+  view.examOpen = true; view.examResult = null; commit();
+}
+function gradeExam(ex) {
+  const topics = {}; let ok = 0;
+  for (const it of ex.items) { const q = Q[it.q]; if (!q) continue; const t = topics[q.topic] = topics[q.topic] || { n: 0, ok: 0 }; t.n++; if (it.pick === q.correct) { t.ok++; ok++; } }
+  return { id: ex.id, date: nowISO(), preset: ex.preset, n: ex.items.length, ok, topics, elapsed: Math.round(ex.elapsed), timer: ex.timer, items: ex.items.map(({ q, order, pick }) => ({ q, order, pick })) };
+}
+const capFor = topics => D.mcq.filter(q => topics.includes(q.topic)).length;
+function renderExam() {
+  if (view.examResult) return renderExamResult(S.exams.find(e => e.id === view.examResult));
+  if (S.activeExam && view.examOpen) return renderExamRun();
+  const su = view.examSetup; if (!su.topics) su.topics = D.topics.map(t => t.id); const cap = capFor(su.topics); const a = S.activeExam;
+  return `<div class="view"><div class="page-head"><h1>מבחני דמה</h1><p>במבחן אין משוב עד ההגשה. בסיום מקבלים ציון, פירוט לפי נושא והסבר לכל שאלה. השאלות נבחרות מ-${D.meta.counts.mcq} שאלות המאגר, בלי חזרות באותו מבחן.</p></div>
+    ${a ? `<div class="continue"><div><b>יש מבחן פתוח</b><span class="small">${esc(PRESET[a.preset].label)} · ${a.items.filter(i => i.pick !== null).length} מתוך ${a.items.length} נענו</span></div><div class="row"><button type="button" class="btn primary" data-act="examResume">המשך</button><button type="button" class="btn danger" data-act="examDiscard">ביטול המבחן</button></div></div>` : ''}
+    <label class="check" for="examTimer"><input type="checkbox" id="examTimer" data-change="examTimer" ${su.timer ? 'checked' : ''}><span>שעון עצר: דקה לשאלה. כשהזמן נגמר מוצגת הודעה, והמבחן לא מוגש אוטומטית.</span></label>
+    <div class="quick">
+      <button type="button" class="tile" data-act="examStart" ${args({ preset: 'quick' })}><b>${icon('exam')}מבחן קצר</b><span>15 שאלות, ${perTopic(15)}</span></button>
+      <button type="button" class="tile" data-act="examStart" ${args({ preset: 'full' })}><b>${icon('exam')}מבחן מלא</b><span>30 שאלות, ${perTopic(30)}</span></button></div>
+    <section class="card" aria-labelledby="custH"><h2 id="custH">מבחן אישי</h2>
+      <fieldset><legend>נושאים</legend>${D.topics.map(t => `<label class="check" for="ext-${t.id}" data-topic="${t.id}"><input type="checkbox" id="ext-${t.id}" data-change="examTopic" data-t="${t.id}" ${su.topics.includes(t.id) ? 'checked' : ''}><span class="tchip">${esc(t.name)}</span></label>`).join('')}</fieldset>
+      <div class="field"><label for="examN">מספר שאלות (5 עד ${Math.max(cap, 5)})</label><div class="stepper"><button type="button" data-act="examN" ${args({ d: -5 })} aria-label="5 שאלות פחות">−</button><input type="number" id="examN" min="5" max="${cap}" step="1" value="${Math.min(su.n, cap)}" data-change="examNSet" inputmode="numeric"><button type="button" data-act="examN" ${args({ d: 5 })} aria-label="5 שאלות יותר">+</button></div></div>
+      <p class="small muted">כשנבחרים כמה נושאים, השאלות מתחלקות ביניהם באופן שווה ככל האפשר.</p>
+      <button type="button" class="btn primary" data-act="examStart" ${args({ preset: 'custom' })} ${su.topics.length ? '' : 'disabled'}>התחלת מבחן אישי</button></section>
+    <h2 class="section-title">מבחנים קודמים</h2>
+    ${S.exams.length ? `<div class="list">${S.exams.slice().reverse().map(e => `<button type="button" class="item" data-act="examView" ${args({ id: e.id })}><span class="grow"><span class="ttl">${esc(PRESET[e.preset] ? PRESET[e.preset].label : 'מבחן')} · ${e.ok} מתוך ${e.n}</span><span class="sub">${fmtDate(e.date)}${e.elapsed ? ' · ' + fmtTime(e.elapsed) + ' דקות' : ''}</span></span><span class="chip ${pct(e.ok, e.n) >= 80 ? 'ok' : pct(e.ok, e.n) >= 60 ? 'flag' : 'bad'} num">${pct(e.ok, e.n)}%</span></button>`).join('')}</div>` : '<p class="empty">עוד לא הוגש מבחן.</p>'}
+  </div>`;
+}
+const timerText = ex => ex.timer ? (ex.elapsed <= ex.timer ? `נותרו ${fmtTime(ex.timer - ex.elapsed)}` : `הזמן המוקצב הסתיים (+${fmtTime(ex.elapsed - ex.timer)})`) : `זמן: ${fmtTime(ex.elapsed)}`;
+function renderExamRun() {
+  const ex = S.activeExam, it = ex.items[ex.i], q = Q[it.q]; const answered = ex.items.filter(x => x.pick !== null).length;
+  return `<div class="view"><div class="exam-bar"><div class="row between"><b>${esc(PRESET[ex.preset].label)} · שאלה ${ex.i + 1} מתוך ${ex.n}</b><span class="timer${ex.timer && ex.elapsed > ex.timer ? ' over' : ''}" id="examTimerOut">${timerText(ex)}</span></div>${bar(answered, ex.n, 'שאלות שנענו')}</div>
+    <article class="qcard" data-topic="${q.topic}" data-qid="${q.id}"><div class="qmeta">${tchip(q.topic)}<button type="button" class="btn small" data-act="examFlag" aria-pressed="${it.flag}">${icon('flag', 16)}${it.flag ? 'מסומנת לבדיקה' : 'סימון לבדיקה'}</button></div>
+      <h1 class="stem" id="stem">${esc(q.stem)}</h1>${optionsHtml(q, it.order, it.pick, { act: 'examPick', reveal: false })}
+      <div class="row between"><button type="button" class="btn" data-act="examNav" ${args({ i: ex.i - 1 })} ${ex.i ? '' : 'disabled'}>${icon('prev', 16)}הקודמת</button>${ex.i + 1 < ex.n ? `<button type="button" class="btn primary" id="nextBtn" data-act="examNav" ${args({ i: ex.i + 1 })}>הבאה${icon('next', 16)}</button>` : `<button type="button" class="btn primary" id="nextBtn" data-act="examSubmit">הגשת המבחן</button>`}</div></article>
+    <section class="card flat" aria-labelledby="navH"><div class="row between"><h2 id="navH">מעבר בין שאלות</h2><span class="small muted num">${answered} מתוך ${ex.n} נענו</span></div>
+      <div class="qnav">${ex.items.map((x, k) => `<button type="button" class="${x.pick !== null ? 'answered' : ''}${x.flag ? ' flagged' : ''}" data-act="examNav" ${args({ i: k })} ${k === ex.i ? 'aria-current="true"' : ''} aria-label="שאלה ${k + 1}${x.pick !== null ? ', נענתה' : ', לא נענתה'}${x.flag ? ', מסומנת לבדיקה' : ''}">${k + 1}</button>`).join('')}</div>
+      <div class="row"><button type="button" class="btn primary" data-act="examSubmit">הגשת המבחן</button><button type="button" class="btn" data-act="examPause">יציאה ושמירה להמשך</button></div></section></div>`;
+}
+function renderExamResult(e) {
+  if (!e) { view.examResult = null; return renderExam(); }
+  const rows = D.topics.filter(t => e.topics[t.id]).map(t => ({ t, ...e.topics[t.id] })); const worst = rows.filter(r => r.ok < r.n).sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
+  const wrong = e.items.filter(it => Q[it.q] && it.pick !== Q[it.q].correct).map(it => it.q);
+  return `<div class="view">${backBtn('exam', 'מבחנים')}<div class="page-head"><h1>תוצאת ה${esc(PRESET[e.preset] ? PRESET[e.preset].label : 'מבחן')}</h1><p class="small muted">${fmtDate(e.date)}${e.elapsed ? ' · משך ' + fmtTime(e.elapsed) : ''}</p></div>
+    <section class="card" id="examScore"><p class="score">${e.ok} מתוך ${e.n} <span class="muted" style="font-size:.55em">(${pct(e.ok, e.n)}%)</span></p>
+      <h2>פירוט לפי נושא</h2><div class="weak">${rows.map(r => `<div class="weak-row" data-topic="${r.t.id}"><span class="tchip">${esc(r.t.short)}${worst && worst.t.id === r.t.id ? ' <span class="chip flag">הנושא החלש במבחן</span>' : ''}</span><span class="val num">${r.ok} מתוך ${r.n}</span>${bar(r.ok, r.n, `תוצאה ב${r.t.short}`)}</div>`).join('')}</div>
+      ${worst && worst.n < MIN_N ? '<p class="small muted">במבחן קצר יש מעט שאלות לכל נושא, ולכן הפירוט הוא כיוון בלבד. התמונה המלאה נמצאת במסך החזרה על טעויות.</p>' : ''}
+      <div class="row">${wrong.length ? `<button type="button" class="btn primary" data-act="mcqIds" ${args({ ids: wrong, origin: 'review' })}>תרגול ${wrong.length} השאלות שלא נענו נכון</button>` : ''}${worst ? `<button type="button" class="btn" data-act="go" ${args({ r: 'lesson', topic: worst.t.id })}>לפרק ${esc(worst.t.short)}</button>` : ''}<button type="button" class="btn" data-act="go" ${args({ r: 'exam' })}>מבחן חדש</button></div></section>
+    <h2 class="section-title">כל השאלות עם הסברים</h2>
+    <div class="list">${e.items.map((it, k) => { const q = Q[it.q]; if (!q) return ''; const ok = it.pick === q.correct; return `<div class="review-item" data-topic="${q.topic}" data-qid="${q.id}"><div class="qmeta"><span>${tchip(q.topic)} · שאלה ${k + 1}</span><span class="chip ${ok ? 'ok' : it.pick === null ? 'flag' : 'bad'}">${ok ? 'נכון' : it.pick === null ? 'לא נענתה' : 'שגוי'}</span></div>
+      <p class="stem">${esc(q.stem)}</p>${optionsHtml(q, it.order, it.pick, { reveal: true }).replace('aria-labelledby="stem"', `aria-label="תשובות לשאלה ${k + 1}"`)}<p class="small">${esc(q.explanation)}</p>${q.note ? `<p class="small muted"><b>שימי לב:</b> ${esc(q.note)}</p>` : ''}${srcBtn(q.ref)}</div>`; }).join('')}</div></div>`;
+}
+
+// ---------- REVIEW ----------
+function renderReview() {
+  const mq = mcqMistakes(), tq = tfMistakes(), ca = cardsAgain(), mk = markedIds();
+  const block = (title, ids, act, btnLabel, text, rmAct) => `<section class="card"><div class="row between"><h2>${title}</h2><span class="chip ${ids.length ? 'bad' : 'ok'} num">${ids.length}</span></div>
+    ${ids.length ? `<div class="row"><button type="button" class="btn primary" data-act="${act}" ${args({ ids, origin: 'review' })}>${btnLabel}</button></div>
+      <details><summary>הצגת הרשימה</summary><div class="list">${ids.map(id => `<div class="item" data-topic="${Q[id].topic}"><span class="grow"><span class="ttl">${esc(text(Q[id]))}</span><span class="sub">${esc(T[Q[id].topic].short)}</span></span><button type="button" class="btn small" data-act="${rmAct}" ${args({ id })} aria-label="הסרה מהרשימה: ${esc(text(Q[id]).slice(0, 40))}">הסרה</button></div>`).join('')}</div></details>` : '<p class="muted small">אין כאן פריטים כרגע.</p>'}</section>`;
+  return `<div class="view"><div class="page-head"><h1>חזרה על טעויות</h1><p>כאן נאספות רק תשובות שגויות וכרטיסיות שסימנת "עוד לא". פריט יוצא מהרשימה ברגע שעונים עליו נכון, או בהסרה ידנית.</p></div>
+    ${block('שאלות אמריקאיות שטעית בהן', mq, 'mcqIds', `תרגול ${mq.length} השאלות`, q => q.stem, 'rmMcq')}
+    ${block('היגדי נכון או לא נכון שטעית בהם', tq, 'tfIds', `תרגול ${tq.length} ההיגדים`, q => q.statement, 'rmTf')}
+    ${block('כרטיסיות שסומנו "עוד לא"', ca, 'cardIds', `חזרה על ${ca.length} הכרטיסיות`, q => q.front, 'rmCard')}
+    ${block('שאלות שסימנת בסימנייה', mk, 'mcqIds', `תרגול ${mk.length} המסומנות`, q => q.stem, 'mark').replace('chip bad', 'chip')}
+    <section class="card" aria-labelledby="weakH2"><h2 id="weakH2">נושאים לחיזוק</h2>${weakBlock()}</section>
+    ${mq.length + tq.length + ca.length ? '<div class="row"><button type="button" class="btn danger" data-act="clearReview">ניקוי רשימות הטעויות</button></div>' : ''}</div>`;
+}
+
+// ---------- SEARCH ----------
+const norm = s => String(s).normalize('NFKD').replace(/[֑-ׇ]/g, '').toLowerCase().replace(/[ךםןףץ]/g, c => ({ 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c])).replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
+let INDEX = null;
+function buildIndex() {
+  const ix = []; const add = (type, topic, title, text, open) => ix.push({ type, topic, title, n: norm(title), nt: norm(title + ' ' + text), open });
+  for (const l of D.lessons) { for (const s of l.sections) add('lesson', l.topic, `פרק ${l.n}, סעיף ${s.n}: ${s.title}`, s.text, { act: 'go', a: { r: 'lesson', topic: l.topic, jump: `sec-${l.topic}-${s.n}` } }); }
+  for (const q of D.mcq) add('mcq', q.topic, q.stem, q.options[q.correct] + ' ' + q.explanation, { act: 'mcqIds', a: { ids: [q.id] } });
+  for (const q of D.tf) add('tf', q.topic, q.statement, q.explanation, { act: 'tfIds', a: { ids: [q.id] } });
+  for (const c of D.cards) add('cards', c.topic, c.front, c.back.join(' '), { act: 'cardIds', a: { ids: [c.id] } });
+  for (const c of D.cases) add('cases', c.topic, c.scenario, c.question, { act: 'caseOpen', a: { id: c.id } });
+  for (const m of D.match) add('match', m.topic, m.title, m.pairs.map(p => p.left + ' ' + p.right).join(' '), { act: 'matchOpen', a: { id: m.id } });
+  return ix;
+}
+const TYPE_LABEL = { lesson: 'פרקי לימוד', mcq: 'שאלות אמריקאיות', tf: 'נכון או לא נכון', cards: 'כרטיסיות', cases: 'מקרי תרגול', match: 'תרגילי התאמה' };
+function searchResults(q) {
+  const terms = norm(q).split(' ').filter(w => w.length > 1); if (!terms.length) return null;
+  INDEX = INDEX || buildIndex();
+  return INDEX.filter(e => terms.every(t => e.nt.includes(t))).map(e => ({ e, score: terms.filter(t => e.n.includes(t)).length })).sort((a, b) => b.score - a.score).map(x => x.e);
+}
+function resultsHtml(q) {
+  const res = searchResults(q);
+  if (!res) return '<p class="empty">הקלידי מילה או שתיים, למשל: עומס יסף, רעלת היריון, חלון הזדמנויות, הספק.</p>';
+  if (!res.length) return `<p class="empty">לא נמצאו תוצאות עבור "${esc(q)}".</p>`;
+  return `<p class="small muted" id="resCount">${res.length} תוצאות</p>` + Object.keys(TYPE_LABEL).map(type => { const list = res.filter(e => e.type === type); if (!list.length) return '';
+    return `<section aria-label="${TYPE_LABEL[type]}"><h2 class="section-title">${TYPE_LABEL[type]} <span class="chip num">${list.length}</span></h2><div class="list">${list.slice(0, 12).map(e => `<button type="button" class="item" data-topic="${e.topic}" data-act="${e.open.act}" ${args(e.open.a)}><span class="grow"><span class="ttl">${esc(e.title.length > 110 ? e.title.slice(0, 108) + '…' : e.title)}</span><span class="sub">${esc(T[e.topic].short)}</span></span></button>`).join('')}</div>${list.length > 12 ? `<p class="small muted">ועוד ${list.length - 12}. אפשר לדייק את החיפוש.</p>` : ''}</section>`; }).join('');
+}
+function renderSearch() {
+  return `<div class="view"><div class="page-head"><h1>חיפוש</h1><p>חיפוש בכותרות ובתוכן הפרקים ובכל שאלות התרגול.</p></div>
+    <div class="field"><label for="searchBox">מה לחפש</label><input type="search" id="searchBox" data-input="search" value="${esc(view.q)}" dir="rtl" autocomplete="off" enterkeyhint="search"></div>
+    <div id="searchRes" class="view" aria-live="polite">${resultsHtml(view.q)}</div></div>`;
+}
+
+// ---------- PROGRESS / BACKUP ----------
+function renderProgress() {
+  const m = storageMode(); const all = D.topics.map(t => topicStats(t.id)); const sum = k => all.reduce((a, s) => a + s[k], 0);
+  const expl = m === 'account' ? 'ההתקדמות נשמרת בדפדפן הזה וגם בחשבון Claude שלך, כך שהיא נטענת בכל מכשיר שבו את מחוברת לאותו חשבון.' : m === 'local' ? 'ההתקדמות נשמרת רק בדפדפן הזה, באחסון מקומי. היא לא מסתנכרנת בין מכשירים. כדי להעביר אותה למכשיר אחר, ייצאי קובץ גיבוי וייבאי אותו שם.' : 'הדפדפן חוסם שמירה מקומית, ולכן ההתקדמות נשמרת רק עד סגירת הדף. אפשר לייצא גיבוי ולייבא אותו בפעם הבאה.';
+  return `<div class="view"><div class="page-head"><h1>התקדמות וגיבוי</h1></div>
+    <section class="card"><h2>איפה ההתקדמות נשמרת</h2><p id="storeExpl">${expl}</p><p class="small muted">נשמרים: פרקים שסומנו, תשובות לשאלות ולהיגדים, כרטיסיות, סימניות, נימוקים למקרים, תוצאות התאמה ומבחנים. ${S.updatedAt ? `עדכון אחרון: ${fmtDate(S.updatedAt)}.` : 'עדיין לא נשמר דבר.'}</p></section>
+    <section class="card"><h2>סיכום</h2><div class="stat-row"><div class="stat"><b>${sum('lesson')}/${D.meta.counts.lessons}</b><span>פרקים</span></div><div class="stat"><b>${sum('mcqSeen')}/${D.meta.counts.mcq}</b><span>שאלות שנענו</span></div><div class="stat"><b>${sum('tfSeen')}/${D.meta.counts.tf}</b><span>היגדים שנענו</span></div><div class="stat"><b>${sum('cardsKnown')}/${D.meta.counts.cards}</b><span>כרטיסיות</span></div><div class="stat"><b>${sum('casesDone')}/${D.meta.counts.cases}</b><span>מקרים</span></div><div class="stat"><b>${S.exams.length}</b><span>מבחנים</span></div></div>${weakBlock()}</section>
+    <section class="card"><h2>גיבוי ושחזור</h2>
+      <div class="row"><button type="button" class="btn primary" data-act="exportFile">${icon('down')}ייצוא לקובץ</button><button type="button" class="btn" data-act="exportShow">הצגת הגיבוי כטקסט</button></div>
+      <div id="exportBox" hidden class="field"><label for="exportText">טקסט הגיבוי (JSON)</label><textarea id="exportText" readonly dir="ltr"></textarea><div class="row"><button type="button" class="btn small" data-act="exportCopy">העתקה</button></div></div>
+      <div class="field"><label for="importFile">ייבוא מקובץ גיבוי</label><input type="file" id="importFile" accept=".json,application/json" data-change="importFile"></div>
+      <div class="field"><label for="importText">או הדבקת טקסט הגיבוי</label><textarea id="importText" dir="ltr" placeholder='{"schemaVersion":1,...}'></textarea><div class="row"><button type="button" class="btn" data-act="importText">${icon('up')}ייבוא מהטקסט</button></div></div>
+      <p class="small muted">ייבוא מחליף את ההתקדמות הנוכחית, אחרי אישור.</p></section>
+    <section class="card"><h2>איפוס</h2><p class="small muted">מוחק את כל ההתקדמות מהדפדפן הזה${m === 'account' ? ' ומהחשבון' : ''}. אי אפשר לבטל את הפעולה.</p><div class="row"><button type="button" class="btn danger" data-act="resetAll">${icon('trash')}איפוס כל ההתקדמות</button></div></section>
+    <section class="box"><h2>על התוכן</h2><ul><li>באתר ${D.meta.counts.lessons} פרקים, ${D.meta.counts.mcq} שאלות אמריקאיות, ${D.meta.counts.cards} כרטיסיות, ${D.meta.counts.tf} היגדים, ${D.meta.counts.cases} מקרים ו-${D.meta.counts.match} תרגילי התאמה.</li>${(D.meta.removedTopics || []).map(t => `<li>לפי עדכון הסילבוס, הנושא "${esc(t.name)}" אינו כלול במבחן והוסר מהאתר, מהחוברת ומהמבחנים. ההתקדמות בשאר הנושאים נשמרה.</li>`).join('')}<li>התוכן נבדק מול מצגות הקורס, אבל לא עבר אישור של מרצה ואינו סקירה רפואית עצמאית.</li><li>חלק מההנחיות במצגות ישנות או מפושטות, בעיקר בנושא ההיריון. במקומות כאלה מופיעה הערת "שימי לב".</li><li>${NO_SLIDES() ? 'המצגות המקוריות של הקורס אינן כלולות בעותק הזה; ההפניות אליהן מופיעות כטקסט.' : 'האתר והמצגות מיועדים ללימוד פרטי בלבד.'}</li></ul><p class="small muted">נבנה ב-${esc(D.meta.built)}.</p></section></div>`;
+}
+
+// ---------- render ----------
+const RENDER = { home: renderHome, learn: renderLearn, lesson: renderLesson, guide: renderGuide, listen: renderListen, sources: renderSources, practice: renderPractice, mcq: renderMcq, cards: renderCards, tf: renderTf, cases: renderCases, match: renderMatch, exam: renderExam, review: renderReview, search: renderSearch, progress: renderProgress };
+function render(opts = {}) {
+  if (!D.meta) return;
+  $('#main').innerHTML = RENDER[view.route](); renderNav(); renderStatus(); tickExam();
+  if (opts.focus) { const el = $(opts.focus); if (el) el.focus({ preventScroll: !!opts.still }); }
+}
+let examTick = null;
+function tickExam() {
+  const on = view.route === 'exam' && S.activeExam && view.examOpen && !view.examResult;
+  if (!on) { clearInterval(examTick); examTick = null; return; }
+  if (examTick) return;
+  let n = 0; examTick = setInterval(() => {
+    const ex = S.activeExam; if (!ex || document.hidden) return; ex.elapsed++; const out = $('#examTimerOut');
+    if (out) { out.textContent = timerText(ex); out.classList.toggle('over', !!ex.timer && ex.elapsed > ex.timer); }
+    if (ex.timer && ex.elapsed === ex.timer + 1) { toast('הזמן המוקצב הסתיים. אפשר להמשיך או להגיש.'); say('הזמן המוקצב הסתיים. אפשר להמשיך או להגיש.'); }
+    if (++n % 10 === 0) saveLocal();
+  }, 1000);
+}
+
+// ---------- downloads ----------
+async function saveFile(name, blob, okMsg) {
+  let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch { dl = null; }
+  if (dl) { try { await dl.save({ filename: name, data: blob }); toast(okMsg); return true; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) return false; } }
+  if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(okMsg); return true; }
+  toast('לא ניתן לשמור קובץ מכאן. החומר זמין לקריאה באתר.'); return false;
+}
+function applyImport(text) {
+  let obj = null; try { obj = normalize(JSON.parse(text)); } catch { obj = null; }
+  if (!obj) { toast('הקובץ אינו גיבוי תקין של האתר הזה.'); return; }
+  confirmDialog({ title: 'ייבוא גיבוי', body: `הגיבוי${obj.updatedAt ? ' מתאריך ' + fmtDate(obj.updatedAt) : ''} יחליף את ההתקדמות הנוכחית במכשיר הזה.`, ok: 'ייבוא והחלפה' }).then(yes => { if (!yes) return; S = obj; fitState(); commit(); view.examOpen = false; render(); toast('הגיבוי יובא.'); });
+}
+
+// ---------- actions ----------
+const ACT = {
+  go: a => go(a.r, a),
+  jump: a => { const el = document.getElementById(a.id); if (el) { el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } },
+  closeSheet: () => closeSheet(),
+  dialogOk: () => { const r = sheetResolve; sheetResolve = null; closeSheet(); if (r) r(true); },
+  src: a => { if (!NO_SLIDES()) openSrc(a.c, a.p); },
+  playEp: a => { go('listen'); requestAnimationFrame(() => { const el = document.getElementById('ep-' + a.id); if (el) { el.scrollIntoView({ block: 'start' }); const p = el.querySelector('audio'); if (p) p.focus(); } }); },
+  srcGo: a => { const t = DECK[a.c]; view.src = { c: a.c, p: Math.min(Math.max(1, a.p | 0), t.total) }; if (view.route !== 'sources') go('sources'); else render({ focus: '#srcGoNum', still: true }); },
+  download: async (a, el) => { if (el) el.setAttribute('aria-busy', 'true'); try { const r = await fetch(a.url); if (!r.ok) throw new Error(r.status); await saveFile(a.name, await r.blob(), 'הקובץ נשמר.'); } catch { toast('ההורדה נכשלה. נסי שוב בעוד רגע.'); } if (el) el.removeAttribute('aria-busy'); },
+  lessonDone: a => { const i = S.lessonsDone.indexOf(a.t); if (i < 0) S.lessonsDone.push(a.t); else S.lessonsDone.splice(i, 1); commit(); render({ focus: '#doneToggle', still: true }); say(i < 0 ? 'הפרק סומן כנלמד' : 'הסימון הוסר'); },
+  mark: (a, el) => { const i = S.marked.indexOf(a.id); if (i < 0) S.marked.push(a.id); else S.marked.splice(i, 1); commit(); render({ still: true }); const b = $(`[data-act="mark"][data-args*="${a.id}"]`); if (b) b.focus({ preventScroll: true }); say(i < 0 ? 'השאלה סומנה' : 'הסימון הוסר'); },
+  // MCQ
+  mcqSet: a => { const su = view.mcqSetup; if (a.t) su.topic = a.t; if (a.f) su.filter = a.f; if (a.n) su.size = a.n; render({ still: true }); },
+  mcqTopic: a => { view.mcqSetup = { topic: a.t, filter: 'all', size: 20 }; view.pending = null; go('mcq', { keep: true, topic: a.t }); startMcq(shuffle(byTopic(D.mcq, a.t).map(q => q.id))); render(); },
+  mcqStart: () => { const su = view.mcqSetup; let ids = shuffle(mcqPool(su).map(q => q.id)); if (su.size !== 'all') ids = ids.slice(0, su.size); if (!ids.length) return; startMcq(ids); render({ focus: '#main' }); window.scrollTo(0, 0); },
+  mcqIds: a => { const ids = (a.ids || []).filter(id => Q[id] && Q[id].kind === 'mcq'); if (!ids.length) return; if (view.route !== 'mcq') go('mcq', { keep: true }); startMcq(ids, a.origin); render({ focus: '#main' }); window.scrollTo(0, 0); },
+  mcqPick: a => { const s = view.mcq; if (!s || !s.cur || s.cur.pick !== null) return; const q = Q[s.ids[s.i]]; const orig = s.cur.order[a.k]; if (orig === undefined) return; s.cur.pick = orig; const ok = orig === q.correct; s.results[q.id] = ok; rec('mcq', q.id, ok); commit(); render({ focus: '#feedback', still: true }); },
+  mcqNext: () => { const s = view.mcq; if (!s) return; nextMcq(s.i + 1); render({ focus: '#main' }); window.scrollTo(0, 0); },
+  mcqEnd: () => { const s = view.mcq; if (!s) return; s.done = true; s.cur = null; render({ focus: '#main' }); window.scrollTo(0, 0); },
+  mcqReset: () => { view.mcq = null; render({ focus: '#main' }); },
+  // TF
+  tfSet: a => { const su = view.tfSetup; if (a.t) su.topic = a.t; if (a.f) su.filter = a.f; render({ still: true }); },
+  tfTopic: a => { view.tfSetup = { topic: a.t, filter: 'all' }; go('tf', { keep: true, topic: a.t }); ACT.tfStart(); },
+  tfStart: () => { const ids = shuffle(tfPool(view.tfSetup).map(q => q.id)); if (!ids.length) return; view.tfs = { ids, i: 0, pick: null, results: {}, done: false }; render({ focus: '#main' }); },
+  tfIds: a => { const ids = (a.ids || []).filter(id => Q[id] && Q[id].kind === 'tf'); if (!ids.length) return; if (view.route !== 'tf') go('tf', { keep: true }); view.tfs = { ids, i: 0, pick: null, results: {}, done: false, origin: a.origin }; render({ focus: '#main' }); },
+  tfPick: a => { const s = view.tfs; if (!s || s.pick !== null) return; const q = Q[s.ids[s.i]]; s.pick = !!a.v; const ok = s.pick === q.answer; s.results[q.id] = ok; rec('tf', q.id, ok); commit(); render({ focus: '#feedback', still: true }); },
+  tfNext: () => { const s = view.tfs; if (!s) return; s.i++; s.pick = null; if (s.i >= s.ids.length) s.done = true; render({ focus: '#main' }); window.scrollTo(0, 0); },
+  tfEnd: () => { if (view.tfs) { view.tfs.done = true; render({ focus: '#main' }); } },
+  tfReset: () => { view.tfs = null; render({ focus: '#main' }); },
+  // cards
+  cardSet: a => { const su = view.cardSetup; if (a.t) su.topic = a.t; if (a.f) su.filter = a.f; render({ still: true }); },
+  cardsTopic: a => { view.cardSetup = { topic: a.t, filter: 'all' }; go('cards', { keep: true, topic: a.t }); ACT.cardStart(); },
+  cardStart: () => { const ids = shuffle(cardPool(view.cardSetup).map(c => c.id)); if (!ids.length) return; view.cs = { ids, i: 0, flipped: false, known: 0, again: [], done: false }; render({ focus: '#flash' }); },
+  cardIds: a => { const ids = (a.ids || []).filter(id => Q[id] && Q[id].kind === 'card'); if (!ids.length) return; if (view.route !== 'cards') go('cards', { keep: true }); view.cs = { ids, i: 0, flipped: false, known: 0, again: [], done: false, origin: a.origin }; render({ focus: '#flash' }); },
+  cardFlip: () => { const s = view.cs; if (!s || s.done) return; s.flipped = !s.flipped; render({ focus: s.flipped ? '#knowBtn' : '#flash', still: true }); },
+  cardRate: a => { const s = view.cs; if (!s || s.done) return; const id = s.ids[s.i]; S.cards[id] = a.r === 'known' ? 'known' : 'again'; if (a.r === 'known') s.known++; else if (!s.again.includes(id)) s.again.push(id); commit(); s.i++; s.flipped = false; if (s.i >= s.ids.length) s.done = true; render({ focus: s.done ? '#main' : '#flash', still: true }); },
+  cardNav: a => { const s = view.cs; if (!s) return; s.i += a.d; s.flipped = false; if (s.i < 0) s.i = 0; if (s.i >= s.ids.length) s.done = true; render({ focus: s.done ? '#main' : '#flash', still: true }); },
+  cardEnd: () => { if (view.cs) { view.cs.done = true; render({ focus: '#main' }); } },
+  cardReset: () => { view.cs = null; render({ focus: '#main' }); },
+  // cases + matching lists
+  listSet: a => { view.listTopic = a.t; render({ still: true }); },
+  listTopic: a => { view.listTopic = a.t; go(a.r, { topic: a.t }); },
+  caseOpen: a => { if (!a.id || !Q[a.id]) return; if (view.route !== 'cases') go('cases', { keep: true }); view.caseId = a.id; render({ focus: '#main' }); window.scrollTo(0, 0); },
+  caseReveal: () => { const id = view.caseId; const st = S.cases[id] = S.cases[id] || { notes: '', revealed: false, checks: [0, 0, 0, 0] }; const ta = $('#caseNotes'); if (ta) st.notes = ta.value; st.revealed = true; commit(); render({ focus: '#modelPane', still: true }); },
+  matchOpen: a => { if (!a.id || !Q[a.id]) return; if (view.route !== 'match') go('match', { keep: true }); startMatch(a.id); render({ focus: '#main' }); window.scrollTo(0, 0); },
+  matchTap: a => {
+    const s = view.ms; if (!s || s.checked) return; const { side, idx } = a; const m = Q[s.id];
+    const leftOfRight = ri => Object.keys(s.pairs).find(l => s.pairs[l] === ri);
+    const pairedLeft = side === 'L' ? (idx in s.pairs ? idx : undefined) : leftOfRight(idx);
+    if (pairedLeft !== undefined && !s.sel) { delete s.pairs[pairedLeft]; say('הזוג נותק'); }
+    else if (!s.sel || s.sel.side === side) { s.sel = s.sel && s.sel.idx === idx ? null : { side, idx }; if (s.sel) say('נבחר: ' + (side === 'L' ? m.pairs[idx].left : m.pairs[idx].right) + '. בחרי בן זוג בעמודה השנייה'); }
+    else { const l = side === 'L' ? idx : s.sel.idx, r = side === 'R' ? idx : s.sel.idx; if (pairedLeft !== undefined) delete s.pairs[pairedLeft]; const prev = leftOfRight(r); if (prev !== undefined) delete s.pairs[prev]; s.pairs[l] = r; s.sel = null; say(`חובר: ${m.pairs[l].left} אל ${m.pairs[r].right}`); }
+    render({ still: true }); const b = $(`.mitem[data-side="${side}"][data-args*='"idx":${idx}']`); if (b) b.focus({ preventScroll: true });
+  },
+  matchClear: () => { const s = view.ms; if (!s) return; s.pairs = {}; s.sel = null; render({ still: true }); },
+  matchCheck: () => { const s = view.ms; if (!s || Object.keys(s.pairs).length < 4) return; s.checked = true; const score = [0, 1, 2, 3].filter(l => s.pairs[l] === l).length; const st = S.match[s.id] || { n: 0, best: 0 }; st.n++; st.best = Math.max(st.best, score); st.last = score; S.match[s.id] = st; commit(); render({ focus: '#feedback', still: true }); },
+  // exams
+  examStart: async a => {
+    const su = view.examSetup; if (!su.topics) su.topics = D.topics.map(t => t.id);
+    const topics = a.preset === 'custom' ? su.topics.slice() : D.topics.map(t => t.id); if (!topics.length) return;
+    const n = a.preset === 'custom' ? Math.min(Math.max(5, su.n | 0), capFor(topics)) : PRESET[a.preset].n;
+    if (S.activeExam && !(await confirmDialog({ title: 'להתחיל מבחן חדש?', body: 'יש מבחן פתוח שלא הוגש. התחלת מבחן חדש תמחק אותו.', ok: 'מבחן חדש', danger: true }))) return;
+    newExam(a.preset, n, topics, su.timer); if (view.route !== 'exam') go('exam', { keep: true }); else render({ focus: '#main' }); window.scrollTo(0, 0);
+  },
+  examResume: () => { view.examOpen = true; view.examResult = null; if (view.route !== 'exam') go('exam', { keep: true }); else render({ focus: '#main' }); },
+  examPause: () => { saveLocal(); commit(); view.examOpen = false; render({ focus: '#main' }); toast('המבחן נשמר. אפשר להמשיך בכל זמן.'); },
+  examDiscard: async () => { if (!(await confirmDialog({ title: 'לבטל את המבחן הפתוח?', body: 'התשובות שסומנו במבחן הזה יימחקו.', ok: 'ביטול המבחן', cancel: 'להשאיר', danger: true }))) return; S.activeExam = null; view.examOpen = false; commit(); render({ focus: '#main' }); },
+  examPick: a => { const ex = S.activeExam; if (!ex) return; const it = ex.items[ex.i]; const orig = it.order[a.k]; if (orig === undefined) return; it.pick = it.pick === orig ? null : orig; commit(); render({ still: true }); const b = $$('.qcard .opt')[a.k]; if (b) b.focus({ preventScroll: true }); },
+  examFlag: () => { const ex = S.activeExam; if (!ex) return; const it = ex.items[ex.i]; it.flag = !it.flag; commit(); render({ focus: '[data-act="examFlag"]', still: true }); },
+  examNav: a => { const ex = S.activeExam; if (!ex || a.i < 0 || a.i >= ex.items.length) return; ex.i = a.i; saveLocal(); render({ focus: '#stem', still: true }); const st = $('#stem'); if (st) { st.setAttribute('tabindex', '-1'); st.focus({ preventScroll: true }); } window.scrollTo(0, 0); },
+  examSubmit: async () => {
+    const ex = S.activeExam; if (!ex) return; const open = ex.items.filter(i => i.pick === null).length;
+    if (!(await confirmDialog({ title: 'להגיש את המבחן?', body: open ? `${open} שאלות לא נענו וייחשבו כשגויות.` : 'כל השאלות נענו.', ok: 'הגשה' }))) return;
+    const res = gradeExam(ex); for (const it of ex.items) if (it.pick !== null && Q[it.q]) rec('mcq', it.q, it.pick === Q[it.q].correct);
+    S.exams.push(res); S.activeExam = null; view.examOpen = false; view.examResult = res.id; commit(); render({ focus: '#main' }); window.scrollTo(0, 0);
+  },
+  examView: a => { view.examResult = a.id; render({ focus: '#main' }); window.scrollTo(0, 0); },
+  examN: a => { const su = view.examSetup; su.n = Math.min(Math.max(5, (su.n | 0) + a.d), capFor(su.topics)); render({ still: true }); },
+  // review
+  rmMcq: a => { delete S.mcq[a.id]; commit(); render({ still: true }); },
+  rmTf: a => { delete S.tf[a.id]; commit(); render({ still: true }); },
+  rmCard: a => { delete S.cards[a.id]; commit(); render({ still: true }); },
+  clearReview: async () => { if (!(await confirmDialog({ title: 'לנקות את רשימות הטעויות?', body: 'השאלות, ההיגדים והכרטיסיות שברשימות יחזרו למצב "לא נענו". שאר ההתקדמות נשארת.', ok: 'ניקוי', danger: true }))) return; for (const id of mcqMistakes()) delete S.mcq[id]; for (const id of tfMistakes()) delete S.tf[id]; for (const id of cardsAgain()) delete S.cards[id]; commit(); render({ focus: '#main' }); },
+  // backup
+  exportFile: () => saveFile(`ofer-final-exam-backup-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), 'קובץ הגיבוי נשמר.'),
+  exportShow: () => { const box = $('#exportBox'); box.hidden = false; const ta = $('#exportText'); ta.value = JSON.stringify(S); ta.focus(); ta.select(); },
+  exportCopy: async () => { try { await navigator.clipboard.writeText($('#exportText').value); toast('הגיבוי הועתק.'); } catch { toast('ההעתקה נחסמה. אפשר לסמן את הטקסט ולהעתיק ידנית.'); } },
+  importText: () => { const v = $('#importText').value.trim(); if (!v) { toast('הדביקי קודם את טקסט הגיבוי.'); return; } applyImport(v); },
+  resetAll: async () => { if (!(await confirmDialog({ title: 'לאפס את כל ההתקדמות?', body: 'כל התשובות, הסימונים, הנימוקים והמבחנים יימחקו. אי אפשר לבטל את הפעולה.', ok: 'כן, לאפס הכול', danger: true }))) return; S = blankState(); view.mcq = view.tfs = view.cs = view.ms = null; view.examOpen = false; view.examResult = null; commit(); render({ focus: '#main' }); toast('ההתקדמות אופסה.'); },
+};
+const CHANGE = {
+  listened: el => { S.listened[el.dataset.ep] = el.checked; commit(); syncListened(el.dataset.ep); say(el.checked ? 'הפרק סומן כהואזן' : 'הסימון הוסר'); },
+  src: el => openSrc(el.dataset.c, +el.value), srcGo: el => ACT.srcGo({ c: el.dataset.c, p: +el.value }),
+  caseCheck: el => { const st = S.cases[view.caseId]; if (!st) return; st.checks[+el.dataset.k] = el.checked ? 1 : 0; commit(); $('#rubCount').textContent = `סימנת ${st.checks.filter(Boolean).length} מתוך 4 נקודות במחוון.`; },
+  examTimer: el => { view.examSetup.timer = el.checked; },
+  examTopic: el => { const su = view.examSetup; su.topics = D.topics.map(t => t.id).filter(id => id === el.dataset.t ? el.checked : su.topics.includes(id)); su.n = Math.max(5, Math.min(su.n, capFor(su.topics))); render({ focus: '#ext-' + el.dataset.t, still: true }); },
+  examNSet: el => { const su = view.examSetup; su.n = Math.min(Math.max(5, +el.value | 0), Math.max(5, capFor(su.topics))); el.value = su.n; },
+  importFile: el => { const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => applyImport(String(r.result)); r.onerror = () => toast('לא ניתן לקרוא את הקובץ.'); r.readAsText(f); el.value = ''; },
+};
+let notesTimer = null, searchTimer = null;
+const INPUT = {
+  caseNotes: el => { const id = view.caseId; const st = S.cases[id] = S.cases[id] || { notes: '', revealed: false, checks: [0, 0, 0, 0] }; st.notes = el.value; clearTimeout(notesTimer); notesTimer = setTimeout(commit, 600); },
+  search: el => { view.q = el.value; clearTimeout(searchTimer); searchTimer = setTimeout(() => { $('#searchRes').innerHTML = resultsHtml(view.q); }, 120); },
+};
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  if (e.target.id === 'sheetBack') { closeSheet(); return; }
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+  const fn = ACT[el.dataset.act]; if (!fn) return; let a = {}; try { a = el.dataset.args ? JSON.parse(el.dataset.args) : {}; } catch { a = {}; }
+  fn(a, el, e);
+});
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.change; if (k && CHANGE[k]) CHANGE[k](e.target); });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.input; if (k && INPUT[k]) INPUT[k](e.target); });
+document.addEventListener('keydown', e => {
+  const sh = $('#sheet');
+  if (!sh.hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab') { const f = $$('button:not([disabled]), input, a[href], summary', sh); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === sh)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    return;
+  }
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-4]$/.test(e.key)) { if (view.route === 'mcq' && view.mcq && view.mcq.cur && view.mcq.cur.pick === null) { e.preventDefault(); ACT.mcqPick({ k: +e.key - 1 }); } else if (view.route === 'exam' && S.activeExam && view.examOpen && !view.examResult) { e.preventDefault(); ACT.examPick({ k: +e.key - 1 }); } }
+  if (e.key === ' ' && view.route === 'cards' && view.cs && !view.cs.done && tag !== 'button') { e.preventDefault(); ACT.cardFlip(); }
+});
+document.addEventListener('error', e => { // a slide image that fails to load is replaced by a text notice, never by a fake picture
+  const img = e.target; if (!img || img.tagName !== 'IMG' || img.dataset.failed) return; img.dataset.failed = '1';
+  const box = document.createElement('div'); box.className = 'img-fallback'; box.textContent = 'התמונה לא נטענה. ' + (img.alt || '') + (img.dataset.fallback ? '. הטקסט שחולץ מהמקור מופיע למטה.' : '');
+  img.replaceWith(box);
+}, true);
+document.addEventListener('ended', e => { const id = e.target && e.target.dataset ? e.target.dataset.ep : null; if (id && !S.listened[id]) { S.listened[id] = true; commit(); syncListened(id); toast('הפרק סומן כהואזן'); } }, true);
+window.addEventListener('hashchange', onHash);
+window.addEventListener('pagehide', () => { if (S.updatedAt) saveLocal(); });
+
+// ---------- boot ----------
+async function boot() {
+  $('#topSearch').innerHTML = icon('search', 20); renderStatus();
+  try {
+    const r = await fetch('data.json'); if (!r.ok) throw new Error('HTTP ' + r.status);
+    ingest(await r.json());
+  } catch (e) {
+    $('#main').innerHTML = `<div class="view"><div class="empty" role="alert"><p><b>חומרי הלימוד לא נטענו.</b></p><p class="small">בדקי את החיבור ונסי שוב.</p><p><button type="button" class="btn primary" id="retryBtn">ניסיון נוסף</button></p></div></div>`;
+    $('#retryBtn').addEventListener('click', () => { $('#main').innerHTML = '<div class="view"><p class="loading" role="status">טוען את חומרי הלימוד…</p></div>'; boot(); });
+    return;
+  }
+  if (fitState()) saveLocal();
+  view.curHash = (location.hash || '').replace(/^#/, ''); view.pending = { noFocus: true }; onRoute(); initRemote(); // first load: focus stays at the top so the skip link is the first Tab stop
+}
+boot();
+
+</script>
+</body>
+</html>
